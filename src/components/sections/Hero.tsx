@@ -62,11 +62,11 @@ export function Hero() {
             <img
               src="https://github.com/sekharg62.png"
               alt="Sekhar Ghosh"
-              className="w-full aspect-square object-cover border border-rule grayscale-[20%]"
+              className="photo-fade w-full aspect-square object-cover"
             />
             <figcaption className="eyebrow mt-3 flex justify-between">
               <span>{HERO_DATA.name}</span>
-              <span>Sr. Software Engineer</span>
+              <span>Bangalore</span>
             </figcaption>
           </motion.figure>
         </div>
