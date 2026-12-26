@@ -37,7 +37,7 @@ export function Footer() {
               />
               <div>
                 <p className="text-ink">{HERO_DATA.name}</p>
-                <p className="text-sm text-muted">Team Lead &amp; Full Stack Developer</p>
+                <p className="text-sm text-muted">Sr. Software Engineer</p>
               </div>
             </div>
           </div>

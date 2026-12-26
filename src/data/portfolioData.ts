@@ -10,8 +10,8 @@ import {
 
 export const HERO_DATA = {
   name: "Sekhar Ghosh",
-  title: "Team Lead & Full Stack Developer",
-  description: "Hi, I'm Sekhar Ghosh, a Team Lead and Full Stack Developer at Statmagic Sports. I build web and mobile apps that are fast and easy to use, and I help my team ship them. I enjoy solving problems and learning new things.",
+  title: "Sr. Software Engineer",
+  description: "Hi, I'm Sekhar Ghosh, a Sr. Software Engineer at Statmagic Sports. I build web and mobile apps that are fast and easy to use. I enjoy solving problems and learning new things.",
   socials: {
     email: "sekhar.gh25@gmail.com",
     github: "https://github.com/sekharg62/",
@@ -120,7 +120,6 @@ export const SKILLS = [
     description: "Leading and working well with people.",
     icon: Users,
     skills: [
-      "Team Leadership",
       "Team Collaboration",
       "Problem Solving",
       "Communication",
@@ -187,11 +186,10 @@ export const PROJECTS = [
 export const EXPERIENCE = [
   {
     company: "Statmagic Sports LLP (PlayerNation)",
-    position: "Team Lead",
+    position: "Sr. Software Engineer",
     duration: "Oct 2026 - Present",
     location: "Onsite – Bangalore, India",
     responsibilities: [
-      "Lead a team of developers: plan the work, review code, and help everyone deliver on time.",
       "Own the PlayerNation mobile app end to end, now used by 20K+ active users. I built it from scratch and manage its releases on both the Google Play Store and the Apple App Store."
     ]
   },

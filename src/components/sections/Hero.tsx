@@ -15,7 +15,7 @@ export function Hero() {
             transition={{ duration: 0.6, ease: 'easeOut' }}
             className="lg:col-span-8"
           >
-            <p className="eyebrow mb-5">Team Lead &amp; Full Stack Developer — Bangalore, India</p>
+            <p className="eyebrow mb-5">Sr. Software Engineer — Bangalore, India</p>
 
             <h1 className="text-[clamp(2.4rem,5vw,3.75rem)] leading-[1] text-ink">
               I build apps
@@ -26,7 +26,7 @@ export function Hero() {
             </h1>
 
             <p className="mt-6 max-w-lg text-base text-muted leading-relaxed">
-              I'm <span className="text-ink">{HERO_DATA.name}</span>. I lead a team at Statmagic Sports and build
+              I'm <span className="text-ink">{HERO_DATA.name}</span>. I'm a Sr. Software Engineer at Statmagic Sports and build
               web and mobile apps that are fast, simple to use, and built to last. My football app
               PlayerNation has <span className="text-ink">20K+ active users</span> on Google Play and the App Store.
             </p>
@@ -66,7 +66,7 @@ export function Hero() {
             />
             <figcaption className="eyebrow mt-3 flex justify-between">
               <span>{HERO_DATA.name}</span>
-              <span>Team Lead</span>
+              <span>Sr. Software Engineer</span>
             </figcaption>
           </motion.figure>
         </div>

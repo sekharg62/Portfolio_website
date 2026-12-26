@@ -77,7 +77,6 @@ export const SKILL_ICON_MAP: Record<string, SkillIconComponent> = {
   Communication: MessageSquare,
   'Time Management': Clock,
   Adaptability: RefreshCw,
-  'Team Leadership': Users,
   Flutter: SiFlutter,
   Kotlin: SiKotlin,
   PostHog: SiPosthog,
