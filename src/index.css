@@ -3,132 +3,130 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Editorial palette: warm paper, ink, one accent. */
+:root {
+  --paper: #f3efe6;
+  --surface: #eae5d8;
+  --ink: #17150f;
+  --muted: #6a6355;
+  --rule: #d2cab8;
+  --accent: #b8391a;
+}
+.dark {
+  --paper: #12110d;
+  --surface: #1a1813;
+  --ink: #ebe6da;
+  --muted: #988f7f;
+  --rule: #2c2921;
+  --accent: #ea7248;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
   }
 
   body {
-    @apply font-sans antialiased bg-white text-slate-800 dark:bg-slate-950 dark:text-slate-200;
+    @apply font-sans antialiased bg-paper text-ink;
+    font-size: 15px;
+    line-height: 1.6;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-display;
+  h1, h2, h3, h4 {
+    @apply font-display font-normal tracking-tight;
   }
 
   ::selection {
-    @apply bg-teal-500 text-white;
+    background: var(--accent);
+    color: var(--paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
   }
 }
 
 @layer components {
   .container-xl {
-    @apply max-w-7xl mx-auto px-6 lg:px-10;
+    @apply max-w-5xl mx-auto px-5 lg:px-8;
   }
 
   .section-wrap {
-    @apply py-24 md:py-32;
+    @apply py-14 md:py-20;
   }
 
+  /* small mono label */
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.14em] text-muted;
+  }
+
+  /* buttons: square, no shadows */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full font-semibold text-sm transition-all duration-300 active:scale-95 disabled:opacity-50 disabled:pointer-events-none tracking-wide;
+    @apply inline-flex items-center justify-center gap-2 font-medium text-[13px] transition-colors duration-200 disabled:opacity-50 disabled:pointer-events-none;
   }
-
   .btn-primary {
-    @apply bg-teal-600 text-white hover:bg-teal-500 shadow-lg shadow-teal-500/25 hover:shadow-teal-500/40 px-6 py-3;
+    @apply bg-ink text-paper px-5 py-2.5 hover:bg-accent;
   }
-
   .btn-secondary {
-    @apply bg-white text-slate-800 hover:text-teal-600 border border-slate-200 hover:border-teal-300 shadow-sm hover:shadow-md px-6 py-3
-      dark:bg-slate-800 dark:text-slate-100 dark:border-slate-700 dark:hover:border-teal-500 dark:hover:text-teal-400;
+    @apply border border-ink text-ink px-5 py-2.5 hover:bg-ink hover:text-paper;
   }
-
   .btn-outline {
-    @apply border-2 border-teal-600 text-teal-600 hover:bg-teal-600 hover:text-white px-6 py-3
-      dark:border-teal-500 dark:text-teal-400 dark:hover:bg-teal-500 dark:hover:text-white;
+    @apply border border-ink text-ink px-6 py-3 hover:bg-ink hover:text-paper;
   }
-
   .btn-ghost {
-    @apply text-slate-600 hover:text-teal-600 hover:bg-slate-100 px-4 py-2
-      dark:text-slate-400 dark:hover:text-teal-400 dark:hover:bg-slate-800;
+    @apply text-ink px-4 py-2 hover:text-accent;
   }
 
+  .link-line {
+    @apply underline underline-offset-4 decoration-rule hover:decoration-accent hover:text-accent transition-colors;
+  }
+
+  /* tags: plain mono text, no pills */
   .badge {
-    @apply inline-flex items-center gap-1 text-xs font-semibold px-3 py-1 rounded-full;
+    @apply inline-flex items-center font-mono text-[11px] uppercase tracking-wider;
   }
-
-  .badge-primary {
-    @apply bg-teal-50 text-teal-700 border border-teal-100
-      dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800;
-  }
-
-  .badge-slate {
-    @apply bg-slate-100 text-slate-600 border border-slate-200
-      dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700;
+  .badge-primary, .badge-slate {
+    @apply text-muted;
   }
 
   .card {
-    @apply bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow duration-300 p-6 lg:p-8
-      dark:bg-slate-900 dark:border-slate-800 dark:hover:shadow-lg dark:hover:shadow-black/20;
-  }
-
-  .section-divider {
-    @apply w-16 h-1 bg-teal-500 rounded-full;
-  }
-
-  .nav-link {
-    @apply text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors duration-200
-      dark:text-slate-400 dark:hover:text-slate-100;
-  }
-
-  .nav-link-active {
-    @apply text-slate-900 dark:text-slate-100;
-  }
-
-  .gradient-text {
-    @apply text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-cyan-500
-      dark:from-teal-400 dark:to-cyan-300;
-  }
-
-  .progress-track {
-    @apply w-full h-1.5 bg-slate-100 rounded-full overflow-hidden dark:bg-slate-800;
-  }
-
-  .progress-bar {
-    @apply h-full bg-gradient-to-r from-teal-500 to-cyan-400 rounded-full;
+    @apply border border-rule p-6 lg:p-8;
   }
 
   .section-muted {
-    @apply bg-slate-50/60 dark:bg-slate-900/40;
+    @apply bg-surface;
   }
-
-  .surface {
-    @apply bg-white dark:bg-slate-900;
+  .section-divider {
+    @apply hidden;
   }
-
-  .surface-elevated {
-    @apply bg-white border border-slate-100 shadow-sm dark:bg-slate-900 dark:border-slate-800;
-  }
-
-  .text-heading {
-    @apply text-slate-900 dark:text-slate-100;
-  }
-
-  .text-body {
-    @apply text-slate-500 dark:text-slate-400;
-  }
-
-  .text-muted {
-    @apply text-slate-400 dark:text-slate-500;
-  }
-
-  .border-subtle {
-    @apply border-slate-100 dark:border-slate-800;
+  .gradient-text {
+    @apply text-accent italic;
   }
 
   .input-field {
-    @apply w-full px-4 py-3 text-sm rounded-xl border border-slate-200 bg-slate-50 text-slate-900
-      focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-400 transition-all placeholder:text-slate-300
-      dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:bg-slate-900;
+    @apply w-full bg-transparent border-0 border-b border-rule py-2.5 text-[15px] text-ink placeholder:text-muted/60
+      focus:outline-none focus:border-ink transition-colors rounded-none;
   }
+}
+
+/* Looping screenshot strip */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee 45s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee { animation: none; }
 }

@@ -1,21 +1,26 @@
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/sections/Hero';
+import { WorkStrip } from './components/sections/WorkStrip';
+import { Stats } from './components/sections/Stats';
 import { Experience } from './components/sections/Experience';
 import { Skills } from './components/sections/Skills';
-import { Projects } from './components/sections/Projects';
+// Featured Projects section is hidden for now (not deleted) — re-enable the import and <Projects /> below to show it again.
+// import { Projects } from './components/sections/Projects';
 import { ClientProjects } from './components/sections/ClientProjects';
 import { Contact } from './components/sections/Contact';
 import { Footer } from './components/Footer';
 
 function App() {
   return (
-    <div className="min-h-screen bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
+    <div className="min-h-screen bg-paper text-ink">
       <Navbar />
       <main>
         <Hero />
+        <Stats />
+        <WorkStrip />
         <Experience />
         <Skills />
-        <Projects />
+        {/* <Projects /> */}
         <ClientProjects />
         <Contact />
       </main>

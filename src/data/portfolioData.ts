@@ -3,13 +3,15 @@ import {
   Database,
   Wrench,
   Code2,
-  Users
+  Users,
+  Smartphone,
+  Server
 } from 'lucide-react';
 
 export const HERO_DATA = {
   name: "Sekhar Ghosh",
-  title: "Full Stack Developer",
-  description: "Hello! I'm Sekhar Ghosh, a passionate and dedicated Full Stack Developer. Having recently graduated in Computer Science Engineering, I am currently working on building scalable and efficient web and mobile applications. With a strong foundation in both front-end and back-end technologies, I thrive on creating seamless, visually appealing, and high-performing solutions. My journey in tech continues to be driven by coding, problem-solving, and continuously learning new skills.",
+  title: "Team Lead & Full Stack Developer",
+  description: "Hi, I'm Sekhar Ghosh, a Team Lead and Full Stack Developer at Statmagic Sports. I build web and mobile apps that are fast and easy to use, and I help my team ship them. I enjoy solving problems and learning new things.",
   socials: {
     email: "sekhar.gh25@gmail.com",
     github: "https://github.com/sekharg62/",
@@ -20,7 +22,7 @@ export const HERO_DATA = {
 export const SKILLS = [
   {
     title: "Frontend",
-    description: "Interfaces that are fast, accessible, and polished.",
+    description: "Fast, clean interfaces for web and mobile.",
     icon: Monitor,
     skills: [
       "React.js",
@@ -29,38 +31,79 @@ export const SKILLS = [
       "JavaScript",
       "Tailwind CSS",
       "Material UI",
-      "React Native",
       "Zustand",
+      "HTML & CSS",
+    ],
+  },
+  {
+    title: "Mobile Apps",
+    description: "Android and iOS apps from one codebase or native.",
+    icon: Smartphone,
+    skills: [
+      "React Native",
+      "Flutter",
+      "Kotlin",
     ],
   },
   {
     title: "Backend",
-    description: "Reliable APIs, services, and data layers.",
-    icon: Database,
+    description: "Reliable APIs and secure services.",
+    icon: Server,
     skills: [
       "Node.js",
       "Nest.js",
       "Express.js",
+      "REST APIs",
+      "JWT Auth",
+    ],
+  },
+  {
+    title: "Databases",
+    description: "Storing and fetching data quickly.",
+    icon: Database,
+    skills: [
       "PostgreSQL",
       "MongoDB",
       "MySQL",
       "Supabase",
+      "Redis",
     ],
   },
   {
-    title: "DevOps & Tools",
-    description: "Shipping, testing, and maintaining production systems.",
+    title: "Cloud & Tools",
+    description: "Shipping and maintaining apps in production.",
     icon: Wrench,
     skills: [
-      "Git & GitHub",
-      "Docker",
       "AWS",
+      "AWS EC2",
+      "AWS S3",
+      "AWS Lambda",
+      "AWS MediaConvert",
+      "Docker",
+      "Git & GitHub",
       "Postman",
     ],
   },
   {
-    title: "Languages",
-    description: "Strong foundations across systems and application code.",
+    title: "Publishing, SEO & Analytics",
+    description: "Launching apps, getting them found, and tracking results.",
+    icon: Smartphone,
+    skills: [
+      "Google Play Console",
+      "Apple App Store Connect",
+      "TestFlight",
+      "App Release Management",
+      "SEO",
+      "ASO (App Store Optimization)",
+      "AI SEO (GEO)",
+      "Google Analytics",
+      "Google Search Console",
+      "PostHog",
+    ],
+  },
+  {
+    title: "Languages & CS",
+    description: "Strong programming fundamentals.",
     icon: Code2,
     skills: [
       "TypeScript",
@@ -68,18 +111,20 @@ export const SKILLS = [
       "Java",
       "C / C++",
       "Python",
+      "DSA",
+      "OOP",
     ],
   },
   {
     title: "How I Work",
-    description: "Collaboration and delivery beyond the codebase.",
+    description: "Leading and working well with people.",
     icon: Users,
     skills: [
+      "Team Leadership",
       "Team Collaboration",
       "Problem Solving",
       "Communication",
       "Time Management",
-      "Adaptability",
     ],
   },
 ];
@@ -141,69 +186,113 @@ export const PROJECTS = [
 
 export const EXPERIENCE = [
   {
-    company: "Statmagic Sports LLP",
-    position: "Jr. Software Engineer",
-    duration: "Aug 2025 - Present",
+    company: "Statmagic Sports LLP (PlayerNation)",
+    position: "Team Lead",
+    duration: "Oct 2026 - Present",
     location: "Onsite – Bangalore, India",
     responsibilities: [
-      "Launched Player Nation, a football player statistics platform delivering real-time data to 500+ users daily with 40% faster load times by optimizing API queries and caching in NestJS.",
-      "Built cross-platform features with React (web) and React Native (mobile), increasing mobile adoption by 30% in the first month."
+      "Lead a team of developers: plan the work, review code, and help everyone deliver on time.",
+      "Own the PlayerNation mobile app end to end, now used by 20K+ active users. I built it from scratch and manage its releases on both the Google Play Store and the Apple App Store."
+    ]
+  },
+  {
+    company: "Statmagic Sports LLP (PlayerNation)",
+    position: "Software Engineer",
+    duration: "Aug 2025 - Sep 2026",
+    location: "Onsite – Bangalore, India",
+    responsibilities: [
+      "Built and launched the PlayerNation mobile app from scratch using React Native and Tailwind CSS. Players can upload match videos, analyze their football performance, and track match history. Published on the Google Play Store and Apple App Store.",
+      "Built fast REST APIs with NestJS and PostgreSQL. Redis caching, better database indexing, and a modular structure cut API response times by 20% while users grew 5–10% every month."
     ]
   },
   {
     company: "Infomaticae Technologies Pvt. Ltd.",
-    position: "Junior Software Developer",
-    duration: "Oct 2024- Jul 2025",
+    position: "Software Developer",
+    duration: "Oct 2024 - Jul 2025",
     location: "Remote – West Bengal, India",
     responsibilities: [
-      "Architected and deployed a scalable ERP solution using React.js for H.K. Exports, reducing manual reporting time by 40%."
+      "Built an ERP platform for H.K. Exports using React.js, Material UI, and NestJS. It simplified daily work and cut manual reporting effort by 30%.",
+      "Built core parts of a psychometric test platform used by 3,000+ students (React.js, ShadCN, Tailwind CSS, Zod) and connected the Paytm payment gateway to the backend APIs.",
+      "Made pages load 30% faster, and improved SEO, by using Static Site Generation (SSG)."
     ]
   },
-  /* {
-    company: "Meliodus Software Solutions Pvt. Ltd.",
-    position: "Frontend Developer",
-    duration: "Oct 2024 - Apr 2025",
-    location: "Remote – West Bengal, India",
-    responsibilities: [
-      "Contributed to the development of a psychometric testing platform used by 3,000+ candidates.",
-      "Tech Stack: React.js, ShadCN, Tailwind CSS, Zod, and SSG.",
-      "Deployed project: 1stcollege.com/psychometric"
-    ]
-  } */
 ];
 
-export const CLIENT_PROJECTS = [
+export const CLIENT_PROJECTS: {
+  client: string;
+  title: string;
+  category: string;
+  description: string;
+  techStack: string[];
+  link: string;
+  year: string;
+  highlight?: string;
+  image?: string;
+}[] = [
+  {
+    client: "TechFlix BD",
+    title: "Streaming Subscription Store",
+    category: "E-Commerce & SaaS",
+    description:
+      "An online store for Netflix, Prime Video and other streaming subscriptions in Bangladesh. Customers can browse products by category, pay securely, track their order, and download their bill. It has instant activation, 24/7 support, WhatsApp chat, and light and dark themes.",
+    techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL", "Vercel", "Cloudinary", "ExonHost"],
+    link: "http://techflixbd.com/",
+    year: "2026",
+    image: "/clients/techflix.jpg",
+  },
+  {
+    client: "Shreeni Collection",
+    title: "Handwoven Saree Store",
+    category: "Saree Store",
+    description:
+      "An online saree boutique for handwoven Bengal Tant and Baluchori silk. Customers can browse by category, save favourites to a wishlist, add to cart, and order with free shipping above ₹1999. It also has a journal (blog) and WhatsApp chat.",
+    techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL", "AWS EC2", "AWS S3", "GoDaddy"],
+    link: "https://www.shreeni-collection.in/",
+    year: "2026",
+    image: "/clients/shreeni.jpg",
+  },
   {
     client: "DigitalAccess DA",
     title: "Digital Subscription E-Commerce Platform",
     category: "E-Commerce & SaaS",
     description:
-      "A full-stack digital marketplace for the Bangladeshi market offering 100+ premium subscriptions (Netflix, ChatGPT, CapCut, Adobe CC, VPN) in one place. Features bilingual Bengali/English UI, light/dark theme, real-time order tracking, local payment methods (bKash, Nagad, Rocket), live customer support chat, and a curated product catalogue across 10+ categories.",
-    techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL"],
+      "An online store with 100+ premium subscriptions (Netflix, ChatGPT, CapCut, Adobe CC, VPN) in one place. It works in Bengali and English, supports local payments (bKash, Nagad, Rocket), tracks orders, and has a custom admin dashboard for managing products, orders, and content.",
+    techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL (Supabase)", "JWT Auth", "Vercel", "Cloudinary", "ExonHost"],
     link: "https://digitalaccessda.com",
-    year: "2026",
+    year: "2025",
     highlight: "3,283+ happy customers · 200+ daily orders",
+    image: "/clients/digitalaccess.jpg",
   },
- /*  {
+  {
     client: "1stCollege.com",
     title: "Psychometric Career Assessment Platform",
     category: "EdTech Platform",
     description:
-      "An online psychometric assessment platform used by 3,000+ students to discover their ideal career paths. Features dynamic test flows, real-time scoring, result PDF generation, and an admin analytics dashboard. Fully SSG-optimised for fast page loads.",
-    techStack: ["Next.js", "ShadCN UI", "Tailwind CSS", "Zod", "SSG"],
-    link: "https://www.1stcollege.com/psychometric",
+      "An online psychometric test platform. Students take the assessment online, pay securely, and instantly get a personalized report about their strengths and career options.",
+    techStack: ["React.js", "ShadCN UI", "Tailwind CSS", "Zod", "Hono", "Express.js", "MongoDB"],
+    link: "https://1stcollege.com/psychometric/",
     year: "2024",
-    highlight: "3,000+ candidates assessed",
+    highlight: "3,000+ students assessed",
   },
+];
+
+export const EDUCATION = [
   {
-    client: "H.K. Exports",
-    title: "ERP & Inventory Management System",
-    category: "Enterprise Web App",
-    description:
-      "A full-featured ERP solution built for a garment export company. Includes real-time inventory tracking, order management, supplier ledger, employee records, and automated PDF report generation — cutting manual reporting time by 40%.",
-    techStack: ["React.js", "Node.js", "Express", "PostgreSQL", "Tailwind CSS"],
-    link: "https://hkexports-demo.vercel.app/",
-    year: "2025",
-    highlight: "40% reduction in reporting time",
-  }, */
+    degree: "B.Tech (Computer Science & Engineering)",
+    school: "Maulana Abul Kalam Azad University of Technology, West Bengal",
+    duration: "2021 – 2025",
+    score: "CGPA: 8.2/10",
+  },
+];
+
+export const RESUME_CONTACT = {
+  phone: "+91 62964 46556",
+  portfolio: "https://portfolio-website-wheat-ten.vercel.app/",
+};
+
+export const STATS = [
+  { value: 20, suffix: "K+", label: "Active app users", note: "PlayerNation, live now" },
+  { value: 5, suffix: "+", label: "Projects delivered", note: "Stores, subscriptions & EdTech" },
+  { value: 2, suffix: "", label: "App stores", note: "Google Play & Apple App Store" },
+  { value: 2.5, suffix: "+", label: "Years of experience", note: "Building real products" },
 ];

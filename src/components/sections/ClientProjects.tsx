@@ -1,135 +1,189 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import type { Variants } from 'framer-motion';
-import { ArrowUpRight, Star } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { SectionHeader } from '../ui/SectionHeader';
 import { CLIENT_PROJECTS } from '../../data/portfolioData';
 
-const CARD_GRADIENTS: string[] = [
-  'linear-gradient(135deg, #0f766e 0%, #14b8a6 100%)',  // teal  — DigitalAccess DA
-  'linear-gradient(135deg, #d97706 0%, #fbbf24 100%)',  // amber — 1stCollege
-  'linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%)',  // violet — H.K. Exports
-];
-
-
-
-const containerVariants: Variants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.12 } },
-};
-
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 28 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.55, ease: [0.25, 0.46, 0.45, 0.94] },
-  },
-};
-
 export function ClientProjects() {
-  const singleProject = CLIENT_PROJECTS.length === 1;
+  const trackRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLElement | null)[]>([]);
+  const drag = useRef({ active: false, startX: 0, startScroll: 0, moved: false });
+  const [active, setActive] = useState(0);
+
+  // Scale + fade every card by how far it is from the centre of the track.
+  const update = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const mid = track.scrollLeft + track.clientWidth / 2;
+    let best = 0;
+    let bestDist = Infinity;
+    cardRefs.current.forEach((card, i) => {
+      if (!card) return;
+      const centre = card.offsetLeft + card.offsetWidth / 2;
+      const dist = Math.abs(centre - mid);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = i;
+      }
+      const t = Math.min(dist / card.offsetWidth, 1);
+      card.style.transform = `scale(${1 - t * 0.08})`;
+      card.style.opacity = String(1 - t * 0.55);
+    });
+    setActive(best);
+  }, []);
+
+  useEffect(() => {
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, [update]);
+
+  const goTo = (i: number) => {
+    const track = trackRef.current;
+    const card = cardRefs.current[i];
+    if (!track || !card) return;
+    track.scrollTo({
+      left: card.offsetLeft + card.offsetWidth / 2 - track.clientWidth / 2,
+      behavior: 'smooth',
+    });
+  };
+
+  // Drag to scroll with a mouse (touch already scrolls natively).
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse' || !trackRef.current) return;
+    drag.current = { active: true, startX: e.clientX, startScroll: trackRef.current.scrollLeft, moved: false };
+  };
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    const track = trackRef.current;
+    if (!d.active || !track) return;
+    const dx = e.clientX - d.startX;
+    if (Math.abs(dx) > 4) {
+      d.moved = true;
+      track.style.scrollSnapType = 'none';
+      track.style.scrollBehavior = 'auto';
+      track.scrollLeft = d.startScroll - dx;
+    }
+  };
+  const endDrag = () => {
+    const track = trackRef.current;
+    if (!drag.current.active || !track) return;
+    drag.current.active = false;
+    track.style.scrollSnapType = '';
+    track.style.scrollBehavior = '';
+    if (drag.current.moved) goTo(active);
+  };
 
   return (
     <section id="client-work" className="section-wrap">
       <div className="container-xl">
         <SectionHeader
-          label="Client Work"
-          title="Projects Built for Clients"
-          subtitle="Real-world applications delivered for companies and organisations — from digital marketplaces to enterprise ERPs."
+          label="03 — Client work"
+          title="Things I've built for clients"
+          subtitle="Online stores, subscriptions and education platforms, live and used by real customers."
         />
+      </div>
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: '-60px' }}
-          className={
-            singleProject
-              ? 'flex justify-center'
-              : 'grid grid-cols-1 lg:grid-cols-3 gap-7'
-          }
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-60px' }}
+        transition={{ duration: 0.6, ease: 'easeOut' }}
+        className="relative"
+      >
+        <div
+          ref={trackRef}
+          onScroll={update}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={endDrag}
+          onPointerLeave={endDrag}
+          className="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth py-4 [--cw:84vw] sm:[--cw:460px] lg:[--cw:580px] px-[calc(50%-var(--cw)/2)] cursor-grab active:cursor-grabbing select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {CLIENT_PROJECTS.map((project, idx) => {
-            return (
-              <motion.div
-                key={idx}
-                variants={itemVariants}
-                className={`relative bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col group hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 dark:hover:shadow-black/30 ${
-                  singleProject ? 'w-full max-w-lg' : ''
-                }`}
-              >
-                {/* Gradient header */}
-                <div
-                  className="h-36 flex flex-col justify-end px-7 pb-5 relative overflow-hidden"
-                  style={{ background: CARD_GRADIENTS[idx] }}
-                >
-                  {/* Decorative circles */}
-                  <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-white/10" />
-                  <div className="absolute top-4 right-4 w-20 h-20 rounded-full bg-white/5" />
-
-                  {/* Year */}
-                  <span className="absolute top-4 right-5 text-xs font-bold text-white/60">
-                    {project.year}
-                  </span>
-
-                  {/* Category + client */}
-                  <div>
-                    <span
-                      className={`badge border text-[10px] mb-1.5 inline-block !bg-white/15 !text-white !border-white/20`}
-                    >
-                      {project.category}
-                    </span>
-                    <p className="text-white/70 text-xs font-semibold tracking-wide">
-                      {project.client}
-                    </p>
+          {CLIENT_PROJECTS.map((project, idx) => (
+            <article
+              key={project.client}
+              ref={(el) => {
+                cardRefs.current[idx] = el;
+              }}
+              onClick={() => active !== idx && goTo(idx)}
+              className="snap-center shrink-0 w-[var(--cw)] will-change-transform transition-[transform,opacity] duration-300 ease-out bg-paper border border-ink flex flex-col"
+            >
+              <div className="relative h-40 lg:h-48 overflow-hidden border-b border-ink bg-surface">
+                {project.image ? (
+                  <img
+                    src={project.image}
+                    alt={`${project.client} website`}
+                    loading="lazy"
+                    draggable={false}
+                    className="absolute inset-0 w-full h-full object-cover object-top"
+                  />
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <span className="font-display text-5xl lg:text-6xl text-ink/80 italic px-6 text-center">{project.client}</span>
                   </div>
+                )}
+              </div>
+
+              <div className="p-5 lg:p-6 flex flex-col flex-1">
+                <div className="flex items-baseline justify-between gap-4 eyebrow">
+                  <span className="text-accent">{project.category}</span>
+                  <span>{project.year}</span>
                 </div>
 
-                {/* Body */}
-                <div className="p-7 flex flex-col flex-1">
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 mb-3 leading-snug group-hover:text-teal-700 dark:group-hover:text-teal-400 transition-colors">
-                    {project.title}
-                  </h3>
+                <h3 className="mt-2 text-2xl text-ink leading-tight">{project.title}</h3>
+                <p className="mt-0.5 text-[13px] text-muted">{project.client}</p>
 
-                  <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-5 flex-1">
-                    {project.description}
+                <p className="mt-3 text-[14px] text-muted leading-relaxed">{project.description}</p>
+
+                {project.highlight && (
+                  <p className="mt-4 text-sm text-ink border-l-2 border-accent pl-3">{project.highlight}</p>
+                )}
+
+                <div className="mt-auto pt-4">
+                  <p className="eyebrow mb-2">Tech stack</p>
+                  <p className="font-mono text-xs text-ink leading-relaxed">
+                    {project.techStack.join(' · ')}
                   </p>
 
-                  {/* Highlight stat */}
-                  <div className="flex items-center gap-2 mb-5 px-3 py-2.5 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-700">
-                    <Star size={13} className="text-amber-400 fill-amber-400 shrink-0" />
-                    <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
-                      {project.highlight}
-                    </span>
-                  </div>
-
-                  {/* Tech stack */}
-                  <div className="flex flex-wrap gap-1.5 mb-6">
-                    {project.techStack.map((tech) => (
-                      <span key={tech} className="badge badge-slate text-[11px]">
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* CTA */}
                   <a
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn-outline text-sm py-2.5 mt-auto group/btn"
+                    className="link-line text-[13px] text-ink mt-4 inline-flex items-center gap-1"
                   >
-                    View Project
-                    <ArrowUpRight
-                      size={15}
-                      className="transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform"
-                    />
+                    Visit website
+                    <ArrowUpRight size={14} />
                   </a>
                 </div>
-              </motion.div>
-            );
-          })}
-        </motion.div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </motion.div>
+
+      <div className="container-xl">
+        <div className="flex items-center gap-3 mt-4" role="tablist" aria-label="Choose project">
+          <span className="eyebrow">
+            {String(active + 1).padStart(2, '0')} / {String(CLIENT_PROJECTS.length).padStart(2, '0')}
+          </span>
+          <div className="flex gap-2">
+            {CLIENT_PROJECTS.map((project, i) => (
+              <button
+                key={project.client}
+                type="button"
+                role="tab"
+                aria-selected={active === i}
+                aria-label={`Show ${project.client}`}
+                onClick={() => goTo(i)}
+                className={`h-[3px] transition-all duration-300 ${
+                  active === i ? 'w-10 bg-ink' : 'w-5 bg-rule hover:bg-muted'
+                }`}
+              />
+            ))}
+          </div>
+          <span className="eyebrow ml-auto hidden sm:block">Swipe or drag →</span>
+        </div>
       </div>
     </section>
   );

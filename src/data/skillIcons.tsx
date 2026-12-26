@@ -18,6 +18,13 @@ import {
   SiPostman,
   SiPython,
   SiCplusplus,
+  SiFlutter,
+  SiKotlin,
+  SiPosthog,
+  SiGoogleanalytics,
+  SiGooglesearchconsole,
+  SiGoogleplay,
+  SiAppstore,
 } from 'react-icons/si';
 import { FaJava, FaAws } from 'react-icons/fa';
 import { TbBrandReactNative } from 'react-icons/tb';
@@ -29,6 +36,10 @@ import {
   RefreshCw,
   Code2,
   Layers,
+  Rocket,
+  Search,
+  Sparkles,
+  TrendingUp,
 } from 'lucide-react';
 import type { ComponentType } from 'react';
 
@@ -53,6 +64,10 @@ export const SKILL_ICON_MAP: Record<string, SkillIconComponent> = {
   'Git & GitHub': SiGithub,
   Docker: SiDocker,
   AWS: FaAws,
+  'AWS EC2': FaAws,
+  'AWS S3': FaAws,
+  'AWS Lambda': FaAws,
+  'AWS MediaConvert': FaAws,
   Postman: SiPostman,
   Java: FaJava,
   'C / C++': SiCplusplus,
@@ -62,6 +77,19 @@ export const SKILL_ICON_MAP: Record<string, SkillIconComponent> = {
   Communication: MessageSquare,
   'Time Management': Clock,
   Adaptability: RefreshCw,
+  'Team Leadership': Users,
+  Flutter: SiFlutter,
+  Kotlin: SiKotlin,
+  PostHog: SiPosthog,
+  'Google Analytics': SiGoogleanalytics,
+  'Google Search Console': SiGooglesearchconsole,
+  'Google Play Console': SiGoogleplay,
+  'Apple App Store Connect': SiAppstore,
+  TestFlight: SiAppstore,
+  'App Release Management': Rocket,
+  SEO: Search,
+  'ASO (App Store Optimization)': TrendingUp,
+  'AI SEO (GEO)': Sparkles,
 };
 
 export const DEFAULT_SKILL_ICON = Code2;
