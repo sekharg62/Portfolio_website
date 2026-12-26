@@ -18,17 +18,17 @@ export function Hero() {
             <p className="eyebrow mb-5">Sr. Software Engineer — Bangalore, India</p>
 
             <h1 className="text-[clamp(2.4rem,5vw,3.75rem)] leading-[1] text-ink">
-              I build apps
+              Plan. Build.
               <br />
-              people use
-              <br />
-              every day<span className="text-accent">.</span>
+              <span className="text-accent italic">Grow.</span>
             </h1>
+            <p className="mt-4 text-xl md:text-2xl font-display text-ink">
+              Websites, online stores and mobile apps for your business.
+            </p>
 
-            <p className="mt-6 max-w-lg text-base text-muted leading-relaxed">
-              I'm <span className="text-ink">{HERO_DATA.name}</span>. I'm a Sr. Software Engineer at Statmagic Sports and build
-              web and mobile apps that are fast, simple to use, and built to last. My football app
-              PlayerNation has <span className="text-ink">20K+ active users</span> on Google Play and the App Store.
+            <p className="mt-5 max-w-lg text-base text-muted leading-relaxed">
+              Hi, I'm <span className="text-ink">{HERO_DATA.name}</span>. I build things that are fast and easy to use. My football app PlayerNation has{' '}
+              <span className="text-ink">20K+ active users</span> on Google Play and the App Store.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-4">
