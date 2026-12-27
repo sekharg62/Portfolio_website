@@ -295,7 +295,7 @@ export const STATS = [
   { value: 2.5, suffix: "+", label: "Years of experience", note: "Building real products" },
 ];
 
-/** Design demos: standalone pages in /coconut and /bookshop. */
+/** Design demos: standalone pages in /coconut, /bookshop and /perfume. */
 export const CREATIVE_DEMOS = [
   {
     name: "KOKO",
@@ -310,5 +310,12 @@ export const CREATIVE_DEMOS = [
     description: "Twelve classics orbit the page in 3D. Throw one, open it to its first line, or find one to suit your mood.",
     href: "/bookshop/",
     image: "/creative/bookshop.jpg",
+  },
+  {
+    name: "Obela",
+    kind: "Perfume",
+    description: "Pick three notes to mix a perfume. The 3D bottle sprays, and the mist repaints the whole page.",
+    href: "/perfume/",
+    image: "/creative/perfume.jpg",
   },
 ];
