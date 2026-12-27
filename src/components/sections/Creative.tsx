@@ -14,7 +14,7 @@ export function Creative() {
           subtitle="Demo websites I designed for made-up businesses. Open one and play with it."
         />
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-1.5">
+        <div className="grid md:grid-cols-2 gap-1.5">
           {CREATIVE_DEMOS.map((demo, i) => (
             <motion.a
               key={demo.href}

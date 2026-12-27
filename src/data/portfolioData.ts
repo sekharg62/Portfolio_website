@@ -295,7 +295,7 @@ export const STATS = [
   { value: 2.5, suffix: "+", label: "Years of experience", note: "Building real products" },
 ];
 
-/** Design demos: standalone pages in /coconut, /bookshop and /perfume. */
+/** Design demos: standalone pages in /coconut, /bookshop, /perfume and /train. */
 export const CREATIVE_DEMOS = [
   {
     name: "KOKO",
@@ -317,5 +317,12 @@ export const CREATIVE_DEMOS = [
     description: "Pick three notes to mix a perfume. The 3D bottle sprays, and the mist repaints the whole page.",
     href: "/perfume/",
     image: "/creative/perfume.jpg",
+  },
+  {
+    name: "The Bhor Mail",
+    kind: "Travel",
+    description: "Scroll to ride a night train from Kolkata to Darjeeling, and watch the window go from midnight to snow peaks.",
+    href: "/train/",
+    image: "/creative/train.jpg",
   },
 ];

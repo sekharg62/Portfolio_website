@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Bhor Mail (design demo)</title>
+    <meta name="description" content="A travel website design demo by Sekhar Ghosh. Scroll to ride a night train from Kolkata to Darjeeling." />
+    <meta name="theme-color" content="#161c2b" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='6' width='30' height='20' rx='4' fill='%23ffd21f'/%3E%3Cpath d='M7 20l6-8 4 5 3-3 5 6z' fill='%23141414'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@700&family=Anek+Devanagari:wght@700&family=Anek+Latin:wdth,wght@75..125,400..800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main id="track">
+      <div class="coach" id="coach">
+        <header>
+          <a href="/#creative" aria-label="Back to the portfolio">←<span> Portfolio</span></a>
+          <span class="brand">The Bhor Mail</span>
+          <div class="switches">
+            <button type="button" id="lamp" aria-pressed="true">Lamp</button>
+            <button type="button" id="sound"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor" /><path class="waves" d="M13 7.5q2 2.5 0 5M15.5 5q4 5 0 10" /><path class="cross" d="M13.5 8l4 4m0-4l-4 4" /></svg><span>Turn sound on</span></button>
+          </div>
+        </header>
+
+        <div class="window" id="window">
+          <canvas id="view" role="img" aria-label="The view from a train window, going from Kolkata at night to the mountains in the morning"></canvas>
+          <h1 id="title">Fall asleep in Kolkata.<br />Wake up near the clouds.</h1>
+          <div id="signs" aria-hidden="true"></div>
+          <div class="reflection" id="reflection" aria-hidden="true"></div>
+          <div class="bars" aria-hidden="true"><i></i></div>
+        </div>
+
+        <div class="table">
+          <section class="ticket" aria-live="polite">
+            <p class="clock"><span id="clock" aria-hidden="true">22:05</span></p>
+            <div><h2 id="place"></h2><p id="line"></p></div>
+          </section>
+          <div class="chai">
+            <svg id="glass" viewBox="0 0 60 84" aria-hidden="true">
+              <g class="steam" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 24q-6-7 0-12t0-11" /><path d="M36 24q6-7 0-12t0-11" /></g>
+              <path d="M12 30h36l-4 50H16z" fill="#fff" fill-opacity=".28" stroke="currentColor" stroke-opacity=".6" stroke-width="1.5" />
+              <path id="tea" d="M13.3 40h33.4l-3.1 38H16.4z" fill="#b5652b" />
+              <path d="M20 34l2.5 42M40 34l-2.5 42" stroke="#fff" stroke-opacity=".45" stroke-width="2" />
+            </svg>
+            <button type="button" id="order">Order chai</button>
+          </div>
+          <div class="book">
+            <button type="button" id="book">Book a berth, ₹1,850</button>
+            <p id="note" role="status">A made-up train with a made-up timetable. Design demo by Sekhar Ghosh.</p>
+          </div>
+        </div>
+        <nav id="route" aria-label="Stations">
+          <i id="done" aria-hidden="true"></i>
+          <div id="here" aria-hidden="true"><svg viewBox="0 0 44 24" width="44" height="24"><path d="M3 4h27q11 1 11 13v2H3z" fill="#ffd21f" stroke="#141414" stroke-width="2" stroke-linejoin="round" /><path d="M8 8h5v5H8zM16 8h5v5h-5zM24 8h5l4 5h-9z" fill="#141414" /><circle cx="11" cy="20" r="3" fill="#141414" /><circle cx="33" cy="20" r="3" fill="#141414" /></svg></div>
+        </nav>
+      </div>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

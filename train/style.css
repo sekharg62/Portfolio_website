@@ -1,0 +1,96 @@
+:root { --wall: #3a3230; --ink: #fff1d6; --pad: clamp(14px, 2.6vw, 40px); }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--wall); color: var(--ink); font: 500 16px/1.4 'Anek Latin', system-ui, sans-serif; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+#track { height: 820svh; }
+.coach { position: sticky; top: 0; height: 100svh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; padding: 0 var(--pad); background: linear-gradient(rgba(255, 255, 255, .05), rgba(0, 0, 0, .16)), var(--wall); overflow: hidden; }
+header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 10px 0; }
+header a { justify-self: start; padding: 8px 0; text-decoration: none; }
+header a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.brand { font-weight: 800; font-size: 20px; font-stretch: 85%; }
+.switches { justify-self: end; display: flex; gap: 8px; }
+.switches button { min-height: 38px; padding: 0 14px; border: 1.5px solid; border-radius: 6px; background: none; }
+#lamp::after { content: ' off'; }
+#lamp[aria-pressed=true]::after { content: ' on'; }
+#sound { display: inline-flex; align-items: center; gap: 8px; border-color: #ffd21f; background: #ffd21f; color: #141414; font-weight: 600; }
+#sound .waves, #sound.on .cross { display: none; }
+#sound.on .waves { display: inline; }
+
+.window { position: relative; overflow: hidden; border-radius: 26px; background: #0b1026; box-shadow: 0 0 0 7px color-mix(in srgb, var(--wall), #fff 24%), 0 0 0 9px color-mix(in srgb, var(--wall), #000 35%); }
+#view { position: absolute; inset: 0; width: 100%; height: 100%; }
+h1 { position: absolute; left: clamp(20px, 4vw, 60px); top: clamp(18px, 6%, 56px); color: #fff1d6; font-family: 'Anek Latin', sans-serif; font-weight: 700; font-size: clamp(30px, 4.6vw, 68px); line-height: 1.02; font-stretch: 85%; letter-spacing: -.015em; }
+.sign { position: absolute; left: 0; bottom: 13%; padding: 12px 30px 10px; border: 4px solid #141414; outline: 7px solid #ffd21f; border-radius: 3px; background: #ffd21f; color: #141414; text-align: center; white-space: nowrap; will-change: transform; }
+.sign::before, .sign::after { content: ''; position: absolute; top: 100%; width: 10px; height: 40vh; background: #14151c; }
+.sign::before { left: 14%; } .sign::after { right: 14%; }
+.sign b { display: block; line-height: 1.12; font-weight: 700; }
+.sign b:nth-child(1) { font-family: 'Anek Bangla', sans-serif; font-size: clamp(22px, 2.7vw, 38px); }
+.sign b:nth-child(2) { font-family: 'Anek Devanagari', sans-serif; font-size: clamp(18px, 2.1vw, 30px); }
+.sign b:nth-child(3) { font-size: clamp(24px, 3vw, 44px); text-transform: uppercase; font-stretch: 90%; letter-spacing: .02em; }
+.reflection { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; background: radial-gradient(ellipse 46% 60% at 82% 0, rgba(255, 180, 100, .2), transparent); }
+/* the berth light, mirrored in the glass */
+.reflection::before { content: ''; position: absolute; right: 9%; top: 9%; width: clamp(70px, 11vw, 150px); height: 12px; border-radius: 6px; background: #ffe3ad; opacity: .8; box-shadow: 0 0 34px 10px rgba(255, 180, 90, .5); transform: skewX(-20deg) rotate(3deg); }
+.bars { position: absolute; inset: 0; pointer-events: none; }
+.bars i { position: absolute; left: 0; right: 0; height: 7px; background: linear-gradient(#8e97a3, #3c434f 70%); opacity: .85; }
+.bars i { top: 34%; }
+
+.table { display: grid; grid-template-columns: minmax(0, 1.7fr) auto minmax(200px, 1fr); gap: clamp(16px, 3vw, 48px); align-items: center; padding: 24px 0 8px; }
+.ticket { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; min-height: 104px; padding: 12px 22px; background: #fbeed2; color: #2a1c12; border-radius: 4px;
+  -webkit-mask: radial-gradient(circle 8px at 0 50%, transparent 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 8px at 100% 50%, transparent 98%, #000) 100% 0 / 51% 100% no-repeat;
+  mask: radial-gradient(circle 8px at 0 50%, transparent 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 8px at 100% 50%, transparent 98%, #000) 100% 0 / 51% 100% no-repeat; }
+.clock { min-width: 2.55em; padding-right: 20px; border-right: 2px dashed #b99f7a; font-weight: 700; font-size: clamp(34px, 3.6vw, 52px); line-height: 1; font-stretch: 75%; font-variant-numeric: tabular-nums; }
+h2 { font-size: 20px; line-height: 1.2; font-weight: 700; }
+#line { max-width: 46ch; line-height: 1.35; }
+.chai { display: flex; align-items: end; gap: 14px; }
+#glass { width: 54px; opacity: 0; transform: translateX(-24px); transition: opacity .4s, transform .6s cubic-bezier(.2, .8, .2, 1); }
+#glass.on { opacity: 1; transform: none; }
+#glass.shake { animation: rattle .16s linear infinite; }
+@keyframes rattle { 50% { transform: translateY(-1px) rotate(.5deg); } }
+.steam path { opacity: .5; stroke-dasharray: 14 30; animation: steam 2.8s linear infinite; }
+.steam path + path { animation-delay: -1.3s; }
+@keyframes steam { from { stroke-dashoffset: -30; } to { stroke-dashoffset: 14; } }
+#tea { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .8s; }
+.chai button, .book button { min-height: 44px; padding: 0 18px; border-radius: 6px; font-weight: 600; }
+.chai button { border: 1.5px solid; background: none; white-space: nowrap; }
+.book button { width: 100%; border: 0; background: #ffd21f; color: #141414; }
+.book button:hover, .chai button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.book p { margin-top: 6px; font-size: 13.5px; line-height: 1.3; }
+
+nav { position: relative; display: flex; justify-content: space-between; margin: 6px 0 12px; }
+nav::before { content: ''; position: absolute; left: 6px; right: 6px; top: 13px; height: 2px; background: currentColor; opacity: .35; }
+nav a { position: relative; display: grid; justify-items: center; gap: 5px; padding-top: 8px; min-width: 24px; font-size: 14px; text-decoration: none; }
+nav a:first-of-type { justify-items: start; } nav a:last-child { justify-items: end; }
+nav a::before { content: ''; width: 12px; height: 12px; border-radius: 50%; border: 2px solid; background: var(--wall); }
+nav a.passed::before { background: #ffd21f; }
+#done { position: absolute; left: 6px; top: 12px; width: 0; height: 4px; border-radius: 2px; background: #ffd21f; box-shadow: 0 0 0 1px #141414; }
+#here { position: absolute; z-index: 1; left: 0; top: 0; padding: 2px 6px 8px; margin: -2px 0 0 -28px; cursor: grab; touch-action: none; will-change: transform; }
+#here.held { cursor: grabbing; }
+#here svg { display: block; }
+nav a[aria-current] { font-weight: 700; }
+nav a:hover span { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 860px) {
+  .table { grid-template-columns: 1fr auto; gap: 12px; padding-top: 20px; }
+  .ticket { grid-column: 1 / -1; gap: 14px; padding: 10px 18px; min-height: 112px; }
+  .clock { padding-right: 14px; }
+  #line { font-size: 15px; }
+  .book { grid-column: 1; grid-row: 2; }
+  .book p { font-size: 12.5px; }
+  .chai { grid-column: 2; grid-row: 2; gap: 6px; align-self: start; }
+  #glass { width: 32px; }
+  .chai button, .book button { padding: 0 12px; }
+  .switches button { padding: 0 9px; font-size: 14px; }
+  header { grid-template-columns: auto 1fr auto; gap: 14px; }
+  header a span { display: none; }
+  header a { padding: 8px 6px 8px 0; font-size: 20px; }
+  .switches button { white-space: nowrap; }
+  #sound { gap: 5px; }
+  .brand { font-size: 17px; }
+  nav span { display: none; }
+  nav a { padding-bottom: 8px; }
+  .window { border-radius: 18px; }
+  .sign { padding: 8px 18px 6px; }
+}
+@media (prefers-reduced-motion: reduce) { .steam path, #glass.shake { animation: none; } #glass, #tea { transition: none; } }
