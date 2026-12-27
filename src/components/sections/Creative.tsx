@@ -9,12 +9,12 @@ export function Creative() {
     <section id="creative" className="section-wrap">
       <div className="container-xl">
         <SectionHeader
-          label="04 — Creativity"
+          label="01 — Creativity"
           title="My creativity"
           subtitle="Demo websites I designed for made-up businesses. Open one and play with it."
         />
 
-        <div className="grid md:grid-cols-2 gap-1.5">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-1.5">
           {CREATIVE_DEMOS.map((demo, i) => (
             <motion.a
               key={demo.href}
@@ -33,7 +33,7 @@ export function Creative() {
                 loading="lazy"
                 className="w-full h-auto aspect-[16/10] object-cover object-top border-b border-rule"
               />
-              <div className="p-5 md:p-6">
+              <div className="p-5">
                 <p className="eyebrow text-accent">{demo.kind}</p>
                 <h3 className="mt-2 text-xl text-ink">{demo.name}</h3>
                 <p className="mt-2 text-[14px] text-muted leading-relaxed">{demo.description}</p>

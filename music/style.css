@@ -1,0 +1,51 @@
+:root { --ground: #f2542d; --vinyl: #ffd23f; --ink: #2a0a12; --pad: clamp(16px, 2.6vw, 40px); }
+* { box-sizing: border-box; margin: 0; }
+body { position: relative; min-height: 100svh; display: grid; grid-template-rows: auto minmax(0, 1fr); overflow-x: hidden; background: var(--ground); color: var(--ink); font: 500 16px/1.45 'Schibsted Grotesk', system-ui, sans-serif; transition: background-color .7s, color .7s; }
+a { color: inherit; }
+button { font: inherit; font-weight: 700; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+#view { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+#view.can { cursor: grab; } #view.held { cursor: grabbing; }
+
+header, main { position: relative; pointer-events: none; }
+a, button, label { pointer-events: auto; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 12px var(--pad); font-weight: 700; }
+header > * { padding: 2px 0; }
+header a { text-decoration: none; }
+header a:hover { text-decoration: underline; text-underline-offset: 4px; }
+main { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: clamp(16px, 3vw, 56px); padding: 0 var(--pad) 18px; min-height: 0; overflow-y: clip; }
+
+.side { align-self: end; display: grid; gap: 14px; }
+/* plain paper behind the words, so the art never runs through them */
+.side, header > * { background: var(--ground); box-shadow: 0 0 0 10px var(--ground); transition: background-color .7s, box-shadow .7s; }
+.how { text-wrap: pretty; }
+h1 { font: 400 clamp(28px, 2.6vw, 38px)/1.12 'Dela Gothic One', 'Arial Black', sans-serif; text-wrap: balance; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
+#crate div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+#crate label { position: relative; display: block; cursor: pointer; font-size: 13px; line-height: 1.2; }
+#crate input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+#crate canvas { display: block; width: 100%; aspect-ratio: 1; margin-bottom: 6px; border: 2px solid var(--ink); transition: transform .25s cubic-bezier(.3, 1.6, .6, 1); }
+#crate label:hover canvas, #crate input:checked + canvas { transform: translateY(-5px); }
+#crate input:checked ~ span { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+#crate input:focus-visible + canvas { outline: 3px solid var(--ink); outline-offset: 3px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.side > button, .row button { min-height: 48px; padding: 0 12px; border-radius: 4px; border: 2px solid var(--ink); background: transparent; color: var(--ink); transition: background-color .3s, color .3s; }
+#needle, .side button:hover { background: var(--ink); color: var(--ground); }
+#needle:disabled { opacity: .55; cursor: wait; }
+.note { font-size: 14px; min-height: 2.9em; }
+
+.play { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
+#deck { min-height: 0; }
+#title { display: flex; font: 400 min(11.5vw, 19svh)/.9 'Dela Gothic One', 'Arial Black', sans-serif; white-space: pre; user-select: none; }
+#title span { display: block; transform-origin: 50% 88%; will-change: transform; }
+
+@media (max-width: 860px) {
+  body { display: block; }
+  main { display: flex; flex-direction: column; gap: 14px; }
+  .play { order: -1; display: block; }
+  #deck { height: 92vw; max-height: 60svh; }
+  #title { font-size: 17vw; }
+  h1 { font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

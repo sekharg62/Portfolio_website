@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { GlassHero } from './components/hero/GlassHero';
-import { WorkStrip } from './components/sections/WorkStrip';
+// The "Selected work" strip is hidden (not deleted): re-enable this import and <WorkStrip /> below to show it again.
+// import { WorkStrip } from './components/sections/WorkStrip';
 import { Stats } from './components/sections/Stats';
 import { Experience } from './components/sections/Experience';
 import { Skills } from './components/sections/Skills';
@@ -25,12 +26,12 @@ function App() {
       <main>
         <GlassHero />
         <Stats />
-        <WorkStrip />
+        {/* <WorkStrip /> */}
+        <Creative />
         <Experience />
         <Skills />
         {/* <Projects /> */}
         <ClientProjects />
-        <Creative />
         <Contact />
       </main>
       <Footer />

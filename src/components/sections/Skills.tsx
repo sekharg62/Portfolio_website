@@ -8,7 +8,7 @@ export function Skills() {
     <section id="skills" className="section-wrap">
       <div className="container-xl">
         <SectionHeader
-          label="02 — Skills"
+          label="03 — Skills"
           title="What I work with"
           subtitle="The tools I use to design, build, publish and track production apps."
         />

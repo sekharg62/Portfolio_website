@@ -298,6 +298,13 @@ export const STATS = [
 /** Design demos: standalone pages in /coconut, /bookshop, /perfume and /train. */
 export const CREATIVE_DEMOS = [
   {
+    name: "Tanaporen",
+    kind: "Saree shop",
+    description: "A saree hangs on the line and moves like real cloth. Pull it, pick a weave, then watch the new dye soak in from where you touched.",
+    href: "/saree/",
+    image: "/creative/saree.jpg",
+  },
+  {
     name: "KOKO",
     kind: "Product page",
     description: "A coconut water brand told as one film. Scroll and the coconut cracks open, splashes, and fills the bottle.",
@@ -324,5 +331,12 @@ export const CREATIVE_DEMOS = [
     description: "Scroll to ride a night train from Kolkata to Darjeeling, and watch the window go from midnight to snow peaks.",
     href: "/train/",
     image: "/creative/train.jpg",
+  },
+  {
+    name: "Loadshedding Records",
+    kind: "Music",
+    description: "Drop the needle and the whole page moves with the song. Scratch the record, or cut the power and hear it wind down.",
+    href: "/music/",
+    image: "/creative/music.jpg",
   },
 ];

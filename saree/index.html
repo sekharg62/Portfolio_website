@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tanaporen sarees (design demo)</title>
+    <meta name="description" content="A saree shop design demo by Sekhar Ghosh. Pull a real-feeling cloth, pick a weave and dye it while you watch." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 5h24v22H4z' fill='%231f3a78'/%3E%3Cpath d='M4 5h5v22H4zM23 5h5v22h-5z' fill='%23b3261e'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Rozha+One&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <section class="yard" id="yard">
+      <canvas id="view" aria-hidden="true"></canvas>
+      <div class="tools">
+        <button type="button" id="wind">Let the wind in</button>
+        <button type="button" id="near" aria-pressed="false">See the threads</button>
+      </div>
+    </section>
+
+    <main>
+      <header>
+        <a href="/#creative">← Portfolio</a>
+        <span>Tanaporen <b lang="bn">টানাপোড়েন</b></span>
+      </header>
+      <h1>Dyed while you watch.</h1>
+      <p class="how">Pull the cloth about, then pick a dye. The colour soaks in from the last place you touched.</p>
+      <form id="order">
+        <fieldset class="dyes"><legend>Dye</legend><div></div></fieldset>
+        <fieldset class="weaves"><legend>Weave</legend><div></div></fieldset>
+        <fieldset class="borders"><legend>Border</legend><div></div></fieldset>
+        <p id="pick" aria-live="polite"></p>
+        <button type="submit" id="buy"></button>
+        <p class="note" id="note" role="status">Tanaporen is a made-up shop. Design demo by Sekhar Ghosh.</p>
+      </form>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

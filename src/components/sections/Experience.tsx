@@ -7,7 +7,7 @@ export function Experience() {
   return (
     <section id="experience" className="section-wrap">
       <div className="container-xl">
-        <SectionHeader label="01 — Experience" title="Where I've worked" />
+        <SectionHeader label="02 — Experience" title="Where I've worked" />
 
         <ol className="space-y-1.5">
           {EXPERIENCE.map((exp) => (

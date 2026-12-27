@@ -78,7 +78,7 @@ export function ClientProjects() {
     <section id="client-work" className="section-wrap">
       <div className="container-xl">
         <SectionHeader
-          label="03 — Client work"
+          label="04 — Client work"
           title="Things I've built for clients"
           subtitle="Online stores, subscriptions and education platforms, live and used by real customers."
         />

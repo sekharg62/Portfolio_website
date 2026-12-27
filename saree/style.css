@@ -1,0 +1,63 @@
+:root { --floor: #74261c; --cream: #ffeed2; --dark: #2c0d08; --wall: #a6c8cf; }
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100svh; display: grid; grid-template-columns: minmax(370px, 32vw) minmax(0, 1fr); background: var(--floor); color: var(--cream); font: 400 16px/1.45 'Hind Siliguri', system-ui, sans-serif; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+
+.yard { grid-column: 2; grid-row: 1; position: sticky; top: 0; height: 100svh; background: var(--wall); overflow: hidden; }
+#view { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#view.held { cursor: grabbing; }
+.tools { position: absolute; right: 20px; bottom: 20px; display: flex; gap: 8px; }
+.tools button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 4px; background: var(--cream); color: var(--dark); font-weight: 600; }
+.tools button:hover, .tools button[aria-pressed='true'] { background: var(--dark); color: var(--cream); }
+.flat .tools { display: none; }
+.flat #view { object-fit: contain; padding: 5%; cursor: default; }
+
+main { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; padding: 14px clamp(18px, 2.2vw, 36px) 12px; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 500; }
+header a { padding: 8px 0; text-decoration: none; }
+header a:hover { text-decoration: underline; text-underline-offset: 4px; }
+header b { font-weight: 500; }
+h1 { margin-top: auto; padding-top: 18px; font: 400 clamp(40px, 4.2vw, 64px)/.98 'Rozha One', Georgia, serif; text-wrap: balance; }
+.how { margin-top: 12px; max-width: 40ch; }
+form { margin-top: 14px; display: grid; gap: 14px; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 7px; font-weight: 600; }
+label { position: relative; display: block; cursor: pointer; font-size: 14px; line-height: 1.2; }
+label input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+/* dye pots, seen from above */
+.dyes div { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+.dyes label { display: grid; justify-items: center; gap: 5px; font-size: 13px; }
+.dyes i { width: 100%; max-width: 42px; aspect-ratio: 1; border-radius: 50%; background: var(--c); border: 4px solid var(--dark); transition: transform .25s cubic-bezier(.3, 1.6, .6, 1); }
+.dyes label:hover i { transform: scale(1.08); }
+.dyes input:checked + i { border-color: var(--cream); }
+.dyes input:checked ~ span { text-decoration: underline; text-underline-offset: 4px; }
+
+.weaves div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.weaves canvas { display: block; width: 100%; aspect-ratio: 1; margin-bottom: 5px; outline: 3px solid transparent; outline-offset: -1px; }
+.weaves input:checked + canvas { outline-color: var(--cream); }
+.weaves input:checked ~ span, .borders input:checked ~ span { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+.borders div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.borders i { display: block; height: 16px; margin-bottom: 5px; background: var(--c); border: 2px solid var(--dark); }
+.borders input:checked + i { border-color: var(--cream); }
+label input:focus-visible + * { outline: 2px solid var(--cream); outline-offset: 3px; }
+
+#pick { font-size: 18px; line-height: 1.3; font-weight: 500; min-height: 3.9em; }
+#buy { min-height: 48px; border: 0; border-radius: 4px; background: var(--cream); color: var(--dark); font-weight: 600; font-size: 17px; }
+#buy:hover { background: #fff; }
+.note { font-size: 14px; min-height: 2.9em; }
+
+@media (max-width: 860px) {
+  html { scroll-padding-top: 48svh; }
+  body { display: block; }
+  .yard { z-index: 1; height: 46svh; }
+  .tools { right: 12px; bottom: 12px; }
+  .dyes div { grid-template-columns: repeat(4, 1fr); row-gap: 12px; }
+  .dyes i { width: 46px; max-width: none; }
+  h1 { margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
