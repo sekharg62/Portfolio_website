@@ -430,8 +430,8 @@ export function createGlassHero(host: HTMLElement, content: GlassHeroContent): {
         rect: { x: left - 8, y: h / 2 - 18, w: width + 16, h: 36 },
       };
     };
-    if (w >= 640) {
-      let x = w * 0.4;
+    if (w >= 800) {
+      let x = w * 0.34;
       content.navLinks.forEach((l, i) => {
         const s = hit(`nav-${i}`, l.label, x, 'left');
         navHits.push(s);

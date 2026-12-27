@@ -11,6 +11,7 @@ const CONTENT: GlassHeroContent = {
     { label: 'Work', href: '#client-work' },
     { label: 'Experience', href: '#experience' },
     { label: 'Skills', href: '#skills' },
+    { label: 'Creative', href: '#creative' },
     { label: 'Contact', href: '#contact' },
   ],
   navAction: { label: 'Résumé', onClick: generateResume },

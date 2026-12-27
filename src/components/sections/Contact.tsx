@@ -68,7 +68,7 @@ export function Contact() {
     <section id="contact" className="section-wrap">
       <div className="container-xl">
         <SectionHeader
-          label="04 — Contact"
+          label="05 — Contact"
           title="Let's work together"
           subtitle="Have a project in mind? Tell me what you need. I usually reply within 2 hours."
         />

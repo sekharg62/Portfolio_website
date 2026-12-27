@@ -5,6 +5,7 @@ const NAV_LINKS = [
   { name: 'Work',       href: '#client-work' },
   { name: 'Experience', href: '#experience' },
   { name: 'Skills',     href: '#skills' },
+  { name: 'Creative',   href: '#creative' },
   { name: 'Contact',    href: '#contact' },
 ];
 

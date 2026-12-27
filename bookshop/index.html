@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spine Street Books (design demo)</title>
+    <meta name="description" content="A bookshop website design demo by Sekhar Ghosh. Twelve classics in orbit: throw one, open one, take one home." />
+    <meta name="theme-color" content="#f4f1ea" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='2' width='20' height='28' rx='2' fill='%23f26b1d'/%3E%3Crect x='6' y='2' width='4' height='28' fill='%23141414'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500..700&family=Inter:wght@400..600&family=Young+Serif&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="stage" role="group" aria-label="Books"></div>
+
+    <header id="top">
+      <div id="logo">Spine<br />Street</div>
+      <div id="search">
+        <label id="sbox">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5.2" /><path d="m11 11 3.6 3.6" /></svg>
+          <input id="q" placeholder="Search title or author" aria-label="Search title or author" autocomplete="off" spellcheck="false" /><kbd>/</kbd>
+        </label>
+        <div id="res"></div>
+      </div>
+    </header>
+
+    <div id="meta"><a href="/#creative">← <span>Back to the portfolio</span></a><small>A made-up shop. Design demo by Sekhar Ghosh.</small></div>
+    <button type="button" id="bagBtn" aria-expanded="false" aria-controls="bagDrop"><span class="t">My bag</span><span class="n" id="bagN">0</span></button>
+    <div id="bagDrop" inert><h2>In your bag</h2><div id="bagList"></div><p id="bagTotal"></p></div>
+
+    <main id="hero">
+      <h1>
+        <span class="ln"><span>Good books always</span></span>
+        <span class="ln"><span>come <button type="button" id="mini" aria-label="Shuffle the books"><span id="miniIn"><span class="mf a"></span><span class="mf b"></span></span></button> back around.</span></span>
+      </h1>
+      <p id="sub">Twelve classics in orbit. Throw one, open one, take one home.</p>
+      <button type="button" id="cta"><span>Line them up</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" /></svg></button>
+      <div id="chips" role="group" aria-label="Pick a mood"></div>
+    </main>
+
+    <section id="panel" aria-live="polite" inert>
+      <p id="pCat"></p>
+      <h2 id="pT"></h2>
+      <p id="pA"></p>
+      <div id="pM"><div><b id="pYr"></b>first published</div><div><b id="pPr"></b>paperback</div></div>
+      <p id="pN"></p>
+      <div id="pB"><button type="button" class="pb dark" id="pAdd">Add to bag</button><button type="button" class="pb" id="pRead">Close the cover</button></div>
+    </section>
+    <button type="button" id="close" aria-label="Put the book back" inert><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.8"><path d="M2 2l10 10M12 2 2 12" /></svg></button>
+    <div id="nav" inert>
+      <button type="button" id="prev" aria-label="Previous book"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 7H2m4-4L2 7l4 4" /></svg></button>
+      <button type="button" id="next" aria-label="Next book"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 7h10M8 3l4 4-4 4" /></svg></button>
+    </div>
+
+    <div id="hint"><span><b>Drag</b> to throw</span><span><b>Scroll</b> to spin</span><span><b>Click</b> to open</span></div>
+    <div id="layoutBtns" role="group" aria-label="Layout"><button type="button" data-l="orbit" aria-pressed="true">Orbit</button><button type="button" data-l="grid" aria-pressed="false">Grid</button></div>
+    <div id="tip" aria-hidden="true"></div>
+    <div id="toast" role="status"></div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

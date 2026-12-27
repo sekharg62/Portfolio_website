@@ -1,8 +1,21 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
+const page = (path: string) => fileURLToPath(new URL(path, import.meta.url))
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  build: {
+    rollupOptions: {
+      // the portfolio, plus standalone design demos at /coconut/ and /bookshop/
+      input: {
+        main: page('./index.html'),
+        coconut: page('./coconut/index.html'),
+        bookshop: page('./bookshop/index.html'),
+      },
+    },
+  },
 })

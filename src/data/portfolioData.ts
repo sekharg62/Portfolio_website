@@ -294,3 +294,21 @@ export const STATS = [
   { value: 2, suffix: "", label: "App stores", note: "Google Play & Apple App Store" },
   { value: 2.5, suffix: "+", label: "Years of experience", note: "Building real products" },
 ];
+
+/** Design demos: standalone pages in /coconut and /bookshop. */
+export const CREATIVE_DEMOS = [
+  {
+    name: "KOKO",
+    kind: "Product page",
+    description: "A coconut water brand told as one film. Scroll and the coconut cracks open, splashes, and fills the bottle.",
+    href: "/coconut/",
+    image: "/creative/coconut.jpg",
+  },
+  {
+    name: "Spine Street Books",
+    kind: "Bookshop",
+    description: "Twelve classics orbit the page in 3D. Throw one, open it to its first line, or find one to suit your mood.",
+    href: "/bookshop/",
+    image: "/creative/bookshop.jpg",
+  },
+];
