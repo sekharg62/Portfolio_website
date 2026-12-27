@@ -10,7 +10,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   build: {
     rollupOptions: {
-      // the portfolio, plus standalone design demos at /coconut/, /bookshop/, /perfume/, /train/, /saree/ and /music/
+      // the portfolio, plus standalone design demos at /coconut/, /bookshop/, /perfume/, /train/, /saree/, /music/, /flat/ and /watch/
       input: {
         main: page('./index.html'),
         coconut: page('./coconut/index.html'),
@@ -19,6 +19,8 @@ export default defineConfig({
         train: page('./train/index.html'),
         saree: page('./saree/index.html'),
         music: page('./music/index.html'),
+        flat: page('./flat/index.html'),
+        watch: page('./watch/index.html'),
       },
     },
   },

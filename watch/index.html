@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prohor watches (design demo)</title>
+    <meta name="description" content="A watch design demo by Sekhar Ghosh. Scroll to take a mechanical watch apart while its wheels keep real time." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23fff' stroke='%23082a20' stroke-width='3'/%3E%3Cpath d='M16 8v8l6 4' fill='none' stroke='%23e8452c' stroke-width='3'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800&family=Golos+Text:wght@400..700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="bench"><canvas id="view" aria-hidden="true"></canvas><div id="tags" aria-hidden="true"></div></div>
+    <header>
+      <a href="/#creative">← Portfolio</a>
+      <span>Prohor <b lang="bn">প্রহর</b></span>
+      <button type="button" id="tick" aria-pressed="false">Hear it tick</button>
+    </header>
+    <main>
+      <section>
+        <div>
+          <h1>A day has eight prohors.</h1>
+          <p>Each one is three hours long. Right now it is <b id="now"></b>. Scroll to take the watch apart, and drag to turn it.</p>
+        </div>
+      </section>
+      <section>
+        <div>
+          <h2>It keeps time in pieces.</h2>
+          <p>Everything is loose on the bench and still running. These wheels turn at their true speeds and show your own time.</p>
+        </div>
+      </section>
+      <section>
+        <div>
+          <h2>Five wheels, each quicker than the last.</h2>
+          <table>
+            <caption>Time for one full turn</caption>
+            <tbody>
+              <tr><th scope="row">Barrel, holds the spring</th><td>6 hours</td></tr>
+              <tr><th scope="row">Centre wheel</th><td>1 hour</td></tr>
+              <tr><th scope="row">Third wheel</th><td>7½ minutes</td></tr>
+              <tr><th scope="row">Fourth wheel, small seconds</th><td>1 minute</td></tr>
+              <tr><th scope="row">Escape wheel</th><td>6 seconds</td></tr>
+            </tbody>
+          </table>
+          <button type="button" id="fast" aria-pressed="false">Run it 60 times faster</button>
+        </div>
+      </section>
+      <section>
+        <div>
+          <h2>Five beats a second.</h2>
+          <p>The balance swings one way, then the other. Each swing lets the escape wheel move by half a tooth. That is the tick, 4,32,000 times a day.</p>
+        </div>
+      </section>
+      <section>
+        <form id="order">
+          <h2>Put yours together.</h2>
+          <fieldset data-part="dial"><legend>Dial</legend><div></div></fieldset>
+          <fieldset data-part="strap"><legend>Strap</legend><div></div></fieldset>
+          <button type="submit" class="buy">Order this watch, ₹18,500</button>
+          <p class="note" id="note" role="status">Prohor is a made-up brand. Design demo by Sekhar Ghosh.</p>
+        </form>
+      </section>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

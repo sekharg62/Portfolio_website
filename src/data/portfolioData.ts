@@ -339,4 +339,18 @@ export const CREATIVE_DEMOS = [
     href: "/music/",
     image: "/creative/music.jpg",
   },
+  {
+    name: "Dokkhin Khola",
+    kind: "Real estate",
+    description: "Turn a small 3D flat, step into a room, and see where Kolkata's real sun falls at any hour, in winter or summer.",
+    href: "/flat/",
+    image: "/creative/flat.jpg",
+  },
+  {
+    name: "Prohor",
+    kind: "Watch",
+    description: "Scroll to take a mechanical watch apart. Its wheels mesh, tick and show your own time while it floats in pieces.",
+    href: "/watch/",
+    image: "/creative/watch.jpg",
+  },
 ];
