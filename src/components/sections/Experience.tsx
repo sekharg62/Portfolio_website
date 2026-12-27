@@ -9,15 +9,15 @@ export function Experience() {
       <div className="container-xl">
         <SectionHeader label="01 — Experience" title="Where I've worked" />
 
-        <ol>
-          {EXPERIENCE.map((exp, idx) => (
+        <ol className="space-y-1.5">
+          {EXPERIENCE.map((exp) => (
             <motion.li
               key={`${exp.company}-${exp.position}`}
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.5, delay: 0.05 }}
-              className="grid md:grid-cols-12 gap-x-8 gap-y-4 py-6 border-t border-rule first:border-t-0"
+              className="glass grid md:grid-cols-12 gap-x-8 gap-y-4 p-5 md:p-7"
             >
               <div className="md:col-span-3">
                 <p className="eyebrow text-ink flex items-center gap-2">
@@ -31,7 +31,7 @@ export function Experience() {
               </div>
 
               <div className="md:col-span-9">
-                <h3 className="text-2xl text-ink leading-tight">{exp.position}</h3>
+                <h3 className="text-xl text-ink leading-tight">{exp.position}</h3>
                 <p className="mt-1 text-accent">{exp.company}</p>
 
                 <ul className="mt-4 space-y-2 max-w-2xl">
@@ -43,7 +43,6 @@ export function Experience() {
                   ))}
                 </ul>
               </div>
-              {idx === EXPERIENCE.length - 1 && <span className="hidden" />}
             </motion.li>
           ))}
         </ol>

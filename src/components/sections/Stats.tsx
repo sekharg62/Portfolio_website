@@ -32,9 +32,9 @@ function CountUp({ to, suffix }: { to: number; suffix: string }) {
 
 export function Stats() {
   return (
-    <section aria-label="Highlights" className="pb-8">
+    <section aria-label="Highlights" className="pt-10 pb-8">
       <div className="container-xl">
-        <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-ink">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-1.5">
           {STATS.map((stat, i) => (
             <motion.div
               key={stat.label}
@@ -42,15 +42,13 @@ export function Stats() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.45, delay: i * 0.08 }}
-              className={`py-4 pr-5 border-b border-rule lg:border-b-0 ${i > 0 ? 'lg:pl-6 lg:border-l' : ''} ${
-                i % 2 === 1 ? 'border-l pl-6 lg:pl-6' : ''
-              } border-rule`}
+              className="glass p-5"
             >
               {(() => {
                 const Icon = STAT_ICONS[i];
                 return Icon ? <Icon size={18} strokeWidth={1.5} className="mb-3 text-accent" /> : null;
               })()}
-              <p className="font-display text-4xl md:text-5xl leading-none text-ink">
+              <p className="font-medium tracking-[-0.045em] text-4xl md:text-5xl leading-none text-ink">
                 <CountUp to={stat.value} suffix={stat.suffix} />
               </p>
               <p className="mt-2 text-[13px] text-ink">{stat.label}</p>

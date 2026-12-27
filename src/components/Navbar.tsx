@@ -21,12 +21,12 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 bg-paper/95 backdrop-blur-sm transition-[border-color] duration-200 border-b ${
+      className={`site-nav fixed top-0 inset-x-0 z-50 bg-paper/95 backdrop-blur-sm transition-[border-color] duration-200 border-b ${
         scrolled || menuOpen ? 'border-rule' : 'border-transparent'
       }`}
     >
       <nav className="container-xl h-14 flex items-center justify-between">
-        <a href="#home" className="font-display text-xl text-ink leading-none">
+        <a href="#home" className="font-semibold text-[15px] text-ink leading-none">
           Sekhar Ghosh
         </a>
 
@@ -42,7 +42,7 @@ export function Navbar() {
         <div className="flex md:hidden items-center gap-5">
           <ThemeToggle />
           <button
-            className="font-mono text-xs uppercase tracking-[0.14em] text-ink"
+            className="text-[13px] text-ink"
             onClick={() => setMenuOpen((v) => !v)}
             aria-expanded={menuOpen}
             aria-label="Toggle menu"
@@ -60,7 +60,7 @@ export function Navbar() {
                 key={l.name}
                 href={l.href}
                 onClick={() => setMenuOpen(false)}
-                className="py-3 font-display text-2xl text-ink border-b border-rule last:border-0"
+                className="py-3 text-lg text-ink border-b border-rule last:border-0"
               >
                 {l.name}
               </a>

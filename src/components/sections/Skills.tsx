@@ -5,7 +5,7 @@ import { getSkillIcon } from '../../data/skillIcons';
 
 export function Skills() {
   return (
-    <section id="skills" className="section-wrap bg-surface">
+    <section id="skills" className="section-wrap">
       <div className="container-xl">
         <SectionHeader
           label="02 — Skills"
@@ -13,7 +13,7 @@ export function Skills() {
           subtitle="The tools I use to design, build, publish and track production apps."
         />
 
-        <dl>
+        <dl className="grid md:grid-cols-2 gap-1.5">
           {SKILLS.map((category, i) => (
             <motion.div
               key={category.title}
@@ -21,16 +21,16 @@ export function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.45, delay: 0.03 * (i % 3) }}
-              className="grid md:grid-cols-12 gap-x-8 gap-y-2 py-4 border-t border-rule"
+              className="glass p-5 md:p-6"
             >
-              <dt className="md:col-span-4 flex items-start gap-3">
+              <dt className="flex items-start gap-3">
                 <category.icon size={18} strokeWidth={1.5} className="mt-1 shrink-0 text-accent" />
                 <span>
-                  <span className="font-display text-xl text-ink">{category.title}</span>
+                  <span className="font-medium text-base text-ink">{category.title}</span>
                   <span className="block text-[13px] text-muted mt-0.5">{category.description}</span>
                 </span>
               </dt>
-              <dd className="md:col-span-8 flex flex-wrap gap-x-5 gap-y-2 text-[15px] text-ink">
+              <dd className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[14px] text-ink">
                 {category.skills.map((skill) => {
                   const SkillIcon = getSkillIcon(skill);
                   return (

@@ -109,11 +109,11 @@ export function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="lg:col-span-7 lg:col-start-6"
+            className="glass p-5 md:p-7 lg:col-span-7 lg:col-start-6"
           >
             {sent ? (
               <div className="py-6">
-                <h3 className="text-3xl text-ink">Message sent.</h3>
+                <h3 className="text-2xl text-ink">Message sent.</h3>
                 <p className="mt-3 text-muted">Thanks for reaching out. I'll get back to you soon.</p>
                 <button onClick={() => setSent(false)} className="link-line mt-6 text-ink">
                   Send another

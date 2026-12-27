@@ -107,9 +107,9 @@ export function ClientProjects() {
                 cardRefs.current[idx] = el;
               }}
               onClick={() => active !== idx && goTo(idx)}
-              className="snap-center shrink-0 w-[var(--cw)] will-change-transform transition-[transform,opacity] duration-300 ease-out bg-paper border border-ink flex flex-col"
+              className="snap-center shrink-0 w-[var(--cw)] will-change-transform transition-[transform,opacity] duration-300 ease-out glass flex flex-col"
             >
-              <div className="relative h-40 lg:h-48 overflow-hidden border-b border-ink bg-surface">
+              <div className="relative h-40 lg:h-48 overflow-hidden border-b border-rule bg-surface">
                 {project.image ? (
                   <img
                     src={project.image}
@@ -120,7 +120,7 @@ export function ClientProjects() {
                   />
                 ) : (
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="font-display text-5xl lg:text-6xl text-ink/80 italic px-6 text-center">{project.client}</span>
+                    <span className="font-display text-5xl lg:text-6xl text-ink/80 px-6 font-medium tracking-[-0.045em] text-center">{project.client}</span>
                   </div>
                 )}
               </div>
@@ -131,7 +131,7 @@ export function ClientProjects() {
                   <span>{project.year}</span>
                 </div>
 
-                <h3 className="mt-2 text-2xl text-ink leading-tight">{project.title}</h3>
+                <h3 className="mt-2 text-xl text-ink leading-tight">{project.title}</h3>
                 <p className="mt-0.5 text-[13px] text-muted">{project.client}</p>
 
                 <p className="mt-3 text-[14px] text-muted leading-relaxed">{project.description}</p>
@@ -142,7 +142,7 @@ export function ClientProjects() {
 
                 <div className="mt-auto pt-4">
                   <p className="eyebrow mb-2">Tech stack</p>
-                  <p className="font-mono text-xs text-ink leading-relaxed">
+                  <p className="text-xs text-ink leading-relaxed">
                     {project.techStack.join(' · ')}
                   </p>
 
@@ -176,7 +176,7 @@ export function ClientProjects() {
                 aria-selected={active === i}
                 aria-label={`Show ${project.client}`}
                 onClick={() => goTo(i)}
-                className={`h-[3px] transition-all duration-300 ${
+                className={`h-[3px] rounded-full transition-all duration-300 ${
                   active === i ? 'w-10 bg-ink' : 'w-5 bg-rule hover:bg-muted'
                 }`}
               />

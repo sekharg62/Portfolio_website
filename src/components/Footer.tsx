@@ -11,12 +11,12 @@ const FOOTER_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-ink">
+    <footer className="border-t border-rule">
       <div className="container-xl py-10 md:py-12">
         <div className="grid md:grid-cols-12 gap-10">
           <div className="md:col-span-8">
-            <p className="font-display text-3xl md:text-5xl leading-[1.02] text-ink">
-              Let's build something <span className="text-accent italic">together.</span>
+            <p className="font-medium tracking-[-0.045em] text-3xl md:text-5xl leading-[1.02] text-ink">
+              Let's build something <span className="text-accent">together.</span>
             </p>
             <a href={`mailto:${HERO_DATA.socials.email}`} className="link-line text-base text-ink mt-5 inline-flex items-center gap-2 break-all">
               <Mail size={16} />
@@ -33,7 +33,7 @@ export function Footer() {
               <img
                 src="https://github.com/sekharg62.png"
                 alt="Sekhar Ghosh"
-                className="w-14 h-14 object-cover border border-rule grayscale-[20%]"
+                className="w-14 h-14 object-cover rounded-lg border border-rule"
               />
               <div>
                 <p className="text-ink">{HERO_DATA.name}</p>

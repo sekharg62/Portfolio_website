@@ -3,22 +3,28 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Editorial palette: warm paper, ink, one accent. */
+/* Smoked-glass palette, matched to the hero: near-black, charcoal, lavender, green. */
 :root {
-  --paper: #f3efe6;
-  --surface: #eae5d8;
-  --ink: #17150f;
-  --muted: #6a6355;
-  --rule: #d2cab8;
-  --accent: #b8391a;
+  --paper: #eeeef2;
+  --surface: #e4e4ea;
+  --ink: #17171b;
+  --muted: #5c5c67;
+  --rule: rgba(20, 20, 30, 0.14);
+  --accent: #5a48b5;
+  --panel: linear-gradient(165deg, #ffffff 0%, #f7f7fa 45%, #f1f1f5 100%);
+  --panel-edge: rgba(255, 255, 255, 0.9);
+  --panel-glow: rgba(120, 100, 220, 0.1);
 }
 .dark {
-  --paper: #12110d;
-  --surface: #1a1813;
-  --ink: #ebe6da;
-  --muted: #988f7f;
-  --rule: #2c2921;
-  --accent: #ea7248;
+  --paper: #050507;
+  --surface: #0d0e10;
+  --ink: #dcdce0;
+  --muted: #9b9ba5;
+  --rule: rgba(255, 255, 255, 0.1);
+  --accent: #b9abff;
+  --panel: linear-gradient(165deg, #2a2e31 0%, #1b1d21 42%, #15161a 100%);
+  --panel-edge: rgba(255, 255, 255, 0.14);
+  --panel-glow: rgba(150, 132, 220, 0.16);
 }
 
 @theme inline {
@@ -42,7 +48,8 @@
   }
 
   h1, h2, h3, h4 {
-    @apply font-display font-normal tracking-tight;
+    @apply font-display font-medium;
+    letter-spacing: -0.035em;
   }
 
   ::selection {
@@ -65,17 +72,38 @@
     @apply py-14 md:py-20;
   }
 
-  /* small mono label */
+  /* smoked-glass panel; the only motion is a soft glow on hover */
+  .glass {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    background: var(--panel);
+    box-shadow: inset 0 1px 0 var(--panel-edge);
+  }
+  .glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(80% 90% at 50% 0%, var(--panel-glow), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .glass:hover::before { opacity: 1; }
+
+  /* small label */
   .eyebrow {
-    @apply font-mono text-[11px] uppercase tracking-[0.14em] text-muted;
+    @apply text-[11px] font-medium uppercase tracking-[0.14em] text-muted;
   }
 
-  /* buttons: square, no shadows */
+  /* buttons: same light pill as the hero, green on hover */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 font-medium text-[13px] transition-colors duration-200 disabled:opacity-50 disabled:pointer-events-none;
+    @apply inline-flex items-center justify-center gap-2 rounded-md font-medium text-[13px] transition-colors duration-200 disabled:opacity-50 disabled:pointer-events-none;
   }
   .btn-primary {
-    @apply bg-ink text-paper px-5 py-2.5 hover:bg-accent;
+    @apply bg-ink text-paper px-5 py-2.5 hover:bg-[#36d67e] hover:text-[#04140b];
   }
   .btn-secondary {
     @apply border border-ink text-ink px-5 py-2.5 hover:bg-ink hover:text-paper;
@@ -91,9 +119,9 @@
     @apply underline underline-offset-4 decoration-rule hover:decoration-accent hover:text-accent transition-colors;
   }
 
-  /* tags: plain mono text, no pills */
+  /* tags: plain text, no pills */
   .badge {
-    @apply inline-flex items-center font-mono text-[11px] uppercase tracking-wider;
+    @apply inline-flex items-center text-[11px] uppercase tracking-wider;
   }
   .badge-primary, .badge-slate {
     @apply text-muted;
@@ -110,7 +138,7 @@
     @apply hidden;
   }
   .gradient-text {
-    @apply text-accent italic;
+    @apply text-accent;
   }
 
   .input-field {

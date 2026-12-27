@@ -31,7 +31,7 @@ export function WorkStrip() {
               tabIndex={i >= items.length ? -1 : 0}
               className="block shrink-0 w-[260px] md:w-[320px]"
             >
-              <div className="aspect-[16/10] overflow-hidden border border-ink bg-surface">
+              <div className="aspect-[16/10] overflow-hidden rounded-xl border border-rule bg-surface">
                 <img
                   src={p.image}
                   alt={i < items.length ? `${p.client} website` : ''}

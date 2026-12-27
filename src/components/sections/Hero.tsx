@@ -20,7 +20,7 @@ export function Hero() {
             <h1 className="text-[clamp(2.4rem,5vw,3.75rem)] leading-[1] text-ink">
               Plan. Build.
               <br />
-              <span className="text-accent italic">Grow.</span>
+              <span className="text-accent">Grow.</span>
             </h1>
             <p className="mt-4 text-xl md:text-2xl font-display text-ink">
               Websites, online stores and mobile apps for your business.

@@ -10,7 +10,8 @@ import {
 
 export type Theme = 'dark' | 'light';
 
-const STORAGE_KEY = 'portfolio-theme';
+// v2: the site is dark by default since the glass redesign (also set in index.html)
+const STORAGE_KEY = 'portfolio-theme-v2';
 
 interface ThemeContextValue {
   theme: Theme;
@@ -22,7 +23,7 @@ const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
 function getStoredTheme(): Theme {
   const stored = localStorage.getItem(STORAGE_KEY);
-  return stored === 'dark' ? 'dark' : 'light';
+  return stored === 'light' ? 'light' : 'dark';
 }
 
 function applyTheme(theme: Theme) {

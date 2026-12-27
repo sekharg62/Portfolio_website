@@ -1,5 +1,5 @@
 import { Navbar } from './components/Navbar';
-import { Hero } from './components/sections/Hero';
+import { GlassHero } from './components/hero/GlassHero';
 import { WorkStrip } from './components/sections/WorkStrip';
 import { Stats } from './components/sections/Stats';
 import { Experience } from './components/sections/Experience';
@@ -15,7 +15,7 @@ function App() {
     <div className="min-h-screen bg-paper text-ink">
       <Navbar />
       <main>
-        <Hero />
+        <GlassHero />
         <Stats />
         <WorkStrip />
         <Experience />

@@ -1,0 +1,28 @@
+/* Glass hero: canvas, transparent text copy, second view. */
+.gh-host { position: absolute; inset: 0; overflow: hidden; background: #050507; font-family: Inter, system-ui, sans-serif; }
+.gh-host canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.gh-text { position: absolute; inset: 0; visibility: hidden; pointer-events: none; }
+.gh-text.is-on { visibility: visible; }
+.gh-quad { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.gh-h1 { position: static; margin: 0; font: inherit; }
+.gh-t { position: absolute; white-space: nowrap; color: transparent; pointer-events: auto; user-select: text; cursor: text; font-family: Inter, system-ui, sans-serif; }
+.gh-t::selection { background: rgba(64, 120, 255, 0.55); color: transparent; }
+.gh-hit { position: absolute; padding: 0; margin: 0; border: 0; background: none; color: transparent; text-align: center; white-space: nowrap; cursor: pointer; pointer-events: auto; border-radius: 6px; font-family: Inter, system-ui, sans-serif; }
+.gh-hit::selection { background: transparent; }
+.gh-hit:focus-visible, .gh-back:focus-visible { outline: 2px solid #b9abff; outline-offset: 2px; }
+
+.gh-defs { position: absolute; opacity: 0; visibility: hidden; color: rgba(255, 255, 255, 0.6); line-height: 1.72; transition: opacity 0.25s ease, visibility 0s linear 0.25s; }
+.gh-defs.is-on { opacity: 1; visibility: visible; transition: opacity 0.4s ease 0.28s, visibility 0s linear 0.28s; }
+.gh-defs-title { color: #fff; font-weight: 600; letter-spacing: -0.022em; line-height: 1.2; }
+.gh-defs p { margin: 0; }
+.gh-defs b { color: #fff; font-weight: 600; }
+.gh-defs ::selection { background: rgba(64, 120, 255, 0.55); color: #fff; }
+
+.gh-back { position: absolute; transform: translate(-50%, -50%); padding: 10px 14px; border: 0; background: none; color: #fff; font-family: Inter, system-ui, sans-serif; font-weight: 500; white-space: nowrap; cursor: pointer; opacity: 0; visibility: hidden; transition: opacity 0.2s ease, color 0.2s ease, visibility 0s linear 0.2s; }
+.gh-back.is-on { opacity: 1; visibility: visible; transition: opacity 0.35s ease 0.5s, color 0.2s ease, visibility 0s linear 0.5s; }
+.gh-back:hover { color: #b9abff; }
+
+/* The hero has its own glass nav, so the site header stays away until you scroll past it. */
+.site-nav { transition: transform 0.3s ease, opacity 0.3s ease, visibility 0s; }
+.gh-nav-on .site-nav { transform: translateY(-100%); opacity: 0; visibility: hidden; transition: transform 0.3s ease, opacity 0.3s ease, visibility 0s linear 0.3s; }
