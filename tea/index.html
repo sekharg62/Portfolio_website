@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bhap teas (design demo)</title>
+    <meta name="description" content="A tea shop design demo by Sekhar Ghosh. Pour hot water on the leaves, watch the colour spread like real liquid, then add milk or lemon." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 4h20l-3 25H9z' fill='%23fff'/%3E%3Cpath d='M7 11h18l-2 18H9z' fill='%23d9691c'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..750&family=Noto+Serif+Bengali:wght@800&family=Shrikhand&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <canvas id="view" role="img" aria-label="A glass of tea"></canvas>
+      <header>
+        <a href="/#creative">← Portfolio</a>
+        <span>Bhap <b lang="bn">ভাপ</b></span>
+      </header>
+      <section class="pick">
+        <h1>Good tea takes its time.</h1>
+        <p id="how">Choose a tea and pour the water. Drag through the glass to stir.</p>
+        <fieldset id="teas"><legend>Tea</legend></fieldset>
+      </section>
+      <section class="brew">
+        <p id="clock" aria-hidden="true">0:00</p>
+        <div id="scale" aria-hidden="true"><i></i><b></b></div>
+        <p id="say" role="status">The leaves are dry.</p>
+        <div class="do">
+          <button type="button" id="main">Pour the water</button>
+          <button type="button" id="milk" disabled>Add milk</button>
+          <button type="button" id="lemon" disabled>Squeeze lemon</button>
+        </div>
+        <form id="buy">
+          <button type="submit"></button>
+          <p id="note" role="status">Bhap means steam. It is a made-up brand, design demo by Sekhar Ghosh.</p>
+        </form>
+      </section>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

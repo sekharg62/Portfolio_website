@@ -1,0 +1,43 @@
+:root { --wall: #b3a6e4; --ink: #37101f; --pad: clamp(16px, 3.2vw, 52px); }
+* { box-sizing: border-box; margin: 0; }
+body { background: #8f80cb; color: var(--ink); font: 500 17px/1.45 'Albert Sans', system-ui, sans-serif; }
+a, button { color: inherit; font: inherit; }
+button { min-height: 48px; padding: 0 20px; border: 0; border-radius: 10px; background: #fff; font-weight: 700; cursor: pointer; transition: transform .12s; }
+button:hover:not(:disabled) { background: var(--ink); color: #fff; } button:active:not(:disabled) { transform: translateY(2px); }
+button:disabled { background: rgba(255, 255, 255, .4); color: rgba(55, 16, 31, .72); cursor: default; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+main { position: relative; min-height: max(100svh, 660px); overflow: hidden; }
+#view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; } #view:active { cursor: grabbing; }
+header { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); top: 14px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; pointer-events: none; }
+header a { padding: 10px 0; text-decoration: none; pointer-events: auto; } header a:hover { text-decoration: underline; text-underline-offset: 4px; }
+header span { font: 400 32px/1 'Shrikhand', serif; } header b { font: 800 26px/1 'Noto Serif Bengali', serif; margin-left: 6px; }
+
+section { position: absolute; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; pointer-events: none; padding: 70px 0 30px; } section * { pointer-events: auto; }
+.pick { left: var(--pad); width: min(360px, 29vw); gap: 18px; } .pick h1, .pick p { pointer-events: none; }
+h1 { font: 400 clamp(46px, 5.5vw, 84px)/.96 'Shrikhand', serif; text-wrap: balance; }
+fieldset { border: 0; padding: 0; min-width: 0; } legend { position: absolute; clip-path: inset(50%); }
+#teas label { position: relative; display: grid; grid-template-columns: 30px 1fr; gap: 0 14px; align-items: center; padding: 9px 12px 9px 10px; border-radius: 10px; cursor: pointer; line-height: 1.25; }
+#teas label:hover { background: rgba(255, 255, 255, .25); } #teas label:has(:checked) { background: #fff; } #teas label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
+#teas input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+#teas i { grid-row: span 2; width: 30px; height: 36px; clip-path: polygon(0 0, 100% 0, 86% 100%, 14% 100%); background: linear-gradient(rgba(255, 255, 255, .85) 24%, var(--c) 24%); }
+#teas label:has(:checked) i { background: linear-gradient(#ded8f3 24%, var(--c) 24%); }
+#teas b { font-weight: 750; } #teas small { font-size: 14px; }
+
+.brew { right: var(--pad); width: min(310px, 26vw); gap: 12px; }
+#clock { font: 400 clamp(72px, 8.6vw, 132px)/.8 'Shrikhand', serif; font-variant-numeric: tabular-nums; margin-left: -4px; pointer-events: none; }
+#scale { position: relative; height: 12px; margin-top: 12px; border-radius: 6px; background: rgba(255, 255, 255, .45); }
+#scale i { position: absolute; top: 0; bottom: 0; left: var(--from); width: var(--wide); background: #fff; border-radius: 6px; } #scale b { position: absolute; top: -5px; width: 6px; height: 22px; margin-left: -3px; border-radius: 3px; background: var(--ink); left: calc(var(--at, 0) * 100%); }
+#say { min-height: 3em; }
+.do { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .do button { padding: 0 10px; } #main { grid-column: 1 / -1; background: var(--ink); color: #fff; min-height: 56px; font-size: 19px; } #main:hover { background: #6a1f3c; }
+form { margin-top: 14px; padding-top: 16px; border-top: 2px solid var(--ink); } form button { width: 100%; } #note { margin-top: 10px; font-size: 14px; }
+
+@media (max-width: 860px) {
+  body { font-size: 16px; } main { overflow: visible; min-height: 0; padding-top: 54svh; display: grid; }
+  #view { height: 58svh; } header { top: 6px; } header span { font-size: 26px; } header b { font-size: 21px; }
+  main > *:not(#view, header), #teas, h1 { position: relative; }
+  .brew { position: relative; left: 0; right: 0; width: auto; padding: 0 16px; }
+  .brew { order: 1; background: #8f80cb; padding-top: 14px; display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; align-items: center; } #clock { font-size: 56px; } #scale { margin: 0; } #say, .do, form { grid-column: 1 / -1; } #say { min-height: 1.45em; }
+  .pick { display: contents; } #teas { order: 0; background: #8f80cb; padding: 10px 12px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; } #teas label { grid-template-columns: 1fr; justify-items: center; gap: 4px; padding: 8px 2px; font-size: 15px; } #teas i { grid-row: auto; } #teas small { display: none; }
+  h1 { order: 2; background: #8f80cb; padding: 8px 16px 30px; font-size: 42px; } #how { display: none; } form { margin-top: 4px; }
+}

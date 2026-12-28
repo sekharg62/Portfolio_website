@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jonaki rings (design demo)</title>
+    <meta name="description" content="A jewellery design demo by Sekhar Ghosh. Hold a firefly to a 3D ring, change the stone, cut and metal, and watch the bill add up." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%230a2b22'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23d9f25c'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Noto+Sans+Bengali:wght@600&family=Reem+Kufi:wght@400..700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <a href="/#creative">← Portfolio</a>
+      <span>Jonaki <b lang="bn">জোনাকি</b></span>
+    </header>
+    <main>
+      <div class="garden">
+        <canvas id="view" role="img" aria-label="3D ring in your chosen stone and metal"></canvas>
+        <div class="say">
+          <h1>Bring the light closer.</h1>
+          <p><span class="mouse">Your cursor is a firefly. Move it past the stone, and drag to turn the ring.</span><span class="touch">Touch the garden to call the firefly. Slide sideways to turn the ring.</span></p>
+          <button type="button" id="lamp" aria-pressed="false">Turn off the lamps</button>
+        </div>
+      </div>
+      <form id="bill">
+        <h2>Your ring</h2>
+        <fieldset data-pick="stone"><legend>Stone</legend><div></div></fieldset>
+        <fieldset data-pick="cut"><legend>Cut</legend><div></div></fieldset>
+        <label class="weight">Weight <output id="carat"></output><input id="weight" type="range" min="0.5" max="3" step="0.1" value="1.5" /></label>
+        <fieldset data-pick="metal"><legend>Metal</legend><div></div></fieldset>
+        <fieldset data-pick="band"><legend>Band</legend><div></div></fieldset>
+        <table><tbody id="lines"></tbody><tfoot><tr><th scope="row">To pay</th><td id="total"></td></tr></tfoot></table>
+        <button type="submit">Reserve this ring</button>
+        <p id="note" role="status">Example rates. Jonaki is a made-up brand, design demo by Sekhar Ghosh.</p>
+      </form>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

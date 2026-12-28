@@ -353,4 +353,18 @@ export const CREATIVE_DEMOS = [
     href: "/watch/",
     image: "/creative/watch.jpg",
   },
+  {
+    name: "Bhap",
+    kind: "Tea",
+    description: "Pour hot water on the leaves and watch the colour curl through the glass. Stir it, add milk, or turn a blue tea pink with lemon.",
+    href: "/tea/",
+    image: "/creative/tea.jpg",
+  },
+  {
+    name: "Jonaki",
+    kind: "Jewellery",
+    description: "Your cursor is a firefly. Hold it to a ring, change the stone, cut and metal, and watch the jeweller's bill add up.",
+    href: "/jewellery/",
+    image: "/creative/jewellery.jpg",
+  },
 ];

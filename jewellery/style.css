@@ -1,0 +1,46 @@
+:root { --night: #07211b; --glow: #d9f25c; --paper: #f6d9dc; --ink: #3a1024; --pad: clamp(16px, 3vw, 44px); }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--night); color: #eef6e6; font: 450 16px/1.45 'Figtree', system-ui, sans-serif; }
+a, button, input { color: inherit; font: inherit; }
+button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px; font-weight: 650; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--glow); outline-offset: 3px; }
+#bill :focus-visible, #bill label:has(> input[type=radio]:focus-visible) { outline-color: var(--ink); outline-style: solid; outline-width: 3px; outline-offset: 2px; }
+
+header { position: absolute; z-index: 2; left: var(--pad); top: 12px; display: flex; align-items: center; gap: 28px; font-weight: 600; }
+header a { padding: 10px 0; text-decoration: none; } header a:hover { text-decoration: underline; text-underline-offset: 4px; }
+header span { font: 600 26px/1 'Reem Kufi', sans-serif; } header b { font: 600 20px/1 'Noto Sans Bengali', sans-serif; margin-left: 4px; }
+
+main { position: relative; min-height: max(100svh, 700px); }
+.garden { position: absolute; inset: 0; overflow: hidden; }
+#view { width: 100%; height: 100%; display: block; touch-action: pan-y; }
+.say { position: absolute; left: var(--pad); bottom: 40px; width: min(330px, 28vw); pointer-events: none; }
+h1 { font: 500 clamp(46px, 5.4vw, 82px)/.95 'Reem Kufi', sans-serif; letter-spacing: -.025em; text-wrap: balance; }
+.say p { margin: 16px 0; } .touch { display: none; }
+@media (hover: none) { .mouse { display: none; } .touch { display: inline; } }
+.say button { pointer-events: auto; background: var(--glow); color: #14240a; } .say button:hover { background: #fff; }
+
+/* the jeweller's pink bill */
+#bill { position: absolute; right: var(--pad); top: 50%; translate: 0 -50%; width: 336px; padding: 18px 20px 16px; background: var(--paper); color: var(--ink); --hole: radial-gradient(circle at 50% 0, transparent 5px, #000 5.5px); mask: var(--hole) 0 0 / 16px 100% repeat-x; }
+#bill h2 { font: 600 26px/1 'Reem Kufi', sans-serif; padding: 6px 0 12px; border-bottom: 2px solid; }
+fieldset, .weight { border: 0; border-bottom: 1px solid rgba(58, 16, 36, .35); padding: 8px 0; display: grid; grid-template-columns: 62px 1fr; align-items: center; min-width: 0; }
+legend { float: left; font-weight: 650; } fieldset div { display: flex; flex-wrap: wrap; gap: 4px; }
+fieldset legend { display: contents; }
+#bill label:not(.weight) { position: relative; display: grid; place-items: center; min-height: 34px; padding: 0 10px; border-radius: 17px; font-weight: 550; cursor: pointer; }
+#bill label:not(.weight):hover { background: rgba(58, 16, 36, .1); }
+#bill label:has(:checked) { background: var(--ink) !important; color: #fff; }
+#bill input[type=radio] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+#bill label i { width: 24px; height: 24px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1.5px var(--ink); }
+#bill label:not(.weight):has(i) { padding: 0 5px; } #bill label:has(i):has(:checked) i { box-shadow: 0 0 0 2px #fff; }
+.weight { grid-template-columns: 62px 1fr 74px; font-weight: 650; } .weight output { order: 3; text-align: right; font-variant-numeric: tabular-nums; } .weight input { width: 100%; height: 34px; accent-color: var(--ink); cursor: pointer; }
+table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-variant-numeric: tabular-nums; } th { font-weight: 450; text-align: left; } td { text-align: right; } th, td { padding: 2px 0; }
+tfoot th, tfoot td { padding-top: 8px; border-top: 2px solid; font: 600 26px/1.1 'Reem Kufi', sans-serif; } tbody tr:last-child > * { padding-bottom: 8px; }
+#bill > button { width: 100%; min-height: 48px; border-radius: 24px; background: var(--ink); color: #fff; } #bill > button:hover { background: #6d1a3f; }
+#note { margin-top: 10px; font-size: 14px; line-height: 1.35; }
+
+@media (max-width: 860px) {
+  main { min-height: 0; }
+  .garden { position: sticky; top: 0; height: 64svh; min-height: 440px; }
+  .say { left: 16px; right: 16px; bottom: 16px; width: auto; } h1 { font-size: 40px; } .say p { margin: 6px 0 10px; }
+  #bill { position: relative; right: 0; top: 0; translate: none; width: 100%; padding: 20px 16px; }
+  #bill label:not(.weight) { min-height: 42px; padding: 0 13px; border-radius: 21px; } #bill label:not(.weight):has(i) { padding: 0 8px; } .weight input { height: 42px; }
+}
